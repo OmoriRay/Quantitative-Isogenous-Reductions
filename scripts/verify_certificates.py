@@ -74,23 +74,6 @@ def hensel(p, s, b, c, diff, k):
     return p**(s-k)*z
 
 
-def binary_count(a, b, c, p):
-    if a % p == b % p == c % p == 0:
-        return p*p
-    if p == 2:
-        if b % 2 == 0:
-            return 2
-        return 1 if a*c % 2 else 3
-    disc = (b*b - 4*a*c) % p
-    if not disc:
-        return p
-    return 2*p-1 if pow(disc, (p-1)//2, p) == 1 else 1
-
-
-def rank4_zeros(p):
-    return p**3 + p**2 - p
-
-
 def factors(n):
     out = []
     for q in range(2, math.isqrt(n)+1):
@@ -102,78 +85,68 @@ def factors(n):
     return out
 
 
-def density(d):
-    return math.prod((F(rank4_zeros(q), q**4) for q in set(factors(d))), start=F(1))
+def psi(n):
+    for p in set(factors(n)):
+        n = n // p * (p+1)
+    return n
 
 
-def sieve_data(p, D):
-    mu, h = {}, {}
-    for d in range(1, D+1):
-        primes = factors(d)
-        if p in primes or len(primes) != len(set(primes)):
-            continue
-        mu[d] = (-1)**len(primes)
-        h[d] = math.prod((density(q)/(1-density(q)) for q in primes), start=F(1))
-    return mu, h, sum(h.values())
+def projective_counts(ell, R):
+    # Unique representative with first nonzero entry 1. Count both PSL cosets.
+    counts = [0, 0]
+    totals = [0, 0]
+    for i in range(4):
+        for tail in itertools.product(range(ell), repeat=3-i):
+            a, b, c, d = (0,)*i + (1,) + tail
+            delta = (a*d-b*c) % ell
+            if not delta:
+                continue
+            coset = pow(delta, (ell-1)//2, ell) != 1
+            totals[coset] += 1
+            # Cayley-Hamilton gives the coefficient of M in M^R.
+            x, y = 0, 1
+            for _ in range(R):
+                x, y = ((a+d)*x+y) % ell, -delta*x % ell
+            if not x or (a == d and b == c == 0):
+                counts[coset] += 1
+    return counts, totals
 
 
-def weights(mu, h, G, D):
-    return {d: mu[d]/G * math.prod(1+h[q] for q in factors(d))
-            * sum(h[m] for m in h if m*d <= D and math.gcd(m, d) == 1)
-            for d in mu}
+def moments(X):
+    weights = [F(psi(n), n) for n in range(1, X+1)]
+    primes = [n for n in range(2, X+1) if factors(n) == [n]]
+    product = math.prod(1+F(2, p*p)+F(1, p**3) for p in primes)
+    return sum(weights), sum(w*w for w in weights), X*product
 
 
-def quadratic(weights):
-    return sum(x*y*density(math.lcm(a, b))
-               for a, x in weights.items() for b, y in weights.items())
+def prime_slice(j):
+    # log(2^j) <= j. Cover Y/log^2(Y) < p <= 2Y by dyadic shells.
+    # Each (2^k,2^(k+1)] has reciprocal mass <= 2/k by the central binomial.
+    first = j - (j*j-1).bit_length()
+    mass = F(0)
+    bound = F(0)
+    for k in range(first, j+1):
+        lo = 2**k
+        mass += sum(F(1, p) for p in range(lo+1, 2*lo+1) if factors(p) == [p])
+        bound += F(2, k)
+    return mass, bound
 
 
-def radical_sums(p, D):
-    grouped = {}
-    for m in range(1, math.isqrt(D)+1):
-        for j in range(1, D//(m*m)+1):
-            if (j*m) % p:
-                d = math.prod(set(factors(j*m)))
-                grouped[d] = grouped.get(d, F()) + F(1, j*m*m)
-    return grouped
+def quotient_product(p, copies):
+    # In F_p[T,Z], T=j(q^(1/p)). Multiply the reduced Hecke factors.
+    poly = {(0, 0): 1}
+    for exponent in [p*p] + [1]*copies:
+        out = {}
+        for (i, j), value in poly.items():
+            for term, coeff in (((i, j+1), value), ((i+exponent, j), -value)):
+                out[term] = (out.get(term, 0) + coeff) % p
+        poly = {key: val for key, val in out.items() if val}
+    return poly
 
 
-def interval(center, step, radius):
-    return range(-((radius+center)//step), (radius-center)//step+1)
-
-
-def coset_count(R, d, M, offset):
-    # Basis e1, 11 e2, 5 e2 + 12 e3, M e4. For |z|=1 the
-    # shortest possible (y,z) component has length 13.
-    x, y, z, w = offset
-    count = 0
-    for l in interval(w, M*d, R):
-        r2 = R*R - (w + l*M*d)**2
-        for k in interval(z, 12*d, math.isqrt(r2)):
-            r1 = r2 - (z + k*12*d)**2
-            shift = y + 5*d*k
-            for j in interval(shift, 11*d, math.isqrt(r1)):
-                r0 = r1 - (shift + j*11*d)**2
-                count += len(interval(x, d, math.isqrt(r0)))
-    return count
-
-
-def pi_interval():
-    # Machin's formula and alternating bounds ending at odd/even indices.
-    def series(q, n):
-        return sum(F((-1)**i, (2*i+1)*q**(2*i+1)) for i in range(n+1))
-    return (16*series(5, 9)-4*series(239, 4),
-            16*series(5, 10)-4*series(239, 3))
-
-
-PI_LO, PI_HI = pi_interval()
-
-
-def budget(c, delta, sharp):
-    # Combine the annulus volume, isomorphism count and covolume bound.
-    factor = F(3, 2)*F(1, 2)*4*c/delta
-    main = factor*(6 if sharp else PI_HI**2)
-    return main, 1+4*delta+c, F(3, 2)+2*delta+(c/2 if sharp else c)
+def kronecker(p):
+    # (T^(p^2)-Z)(T^p-Z^p)
+    return {(p*p+p, 0): 1, (p*p, p): p-1, (p, 1): p-1, (0, p+1): 1}
 
 
 class Certificates(unittest.TestCase):
@@ -254,72 +227,6 @@ class Certificates(unittest.TestCase):
                 self.equal((c+(d-a)*t-b*t*t) % p**(2*s+2), 0)
             self.equal(*records)
 
-    def test_binary_density(self):
-        for p in (2, 3, 5, 7, 11):
-            vectors = list(itertools.product(range(p), repeat=2))
-            for a, b, c in itertools.product(range(p), repeat=3):
-                count = sum((a*x*x+b*x*y+c*y*y) % p == 0 for x, y in vectors)
-                self.equal(binary_count(a, b, c, p), count)
-                self.equal(binary_count((p+1)*a, (p+1)*b, (p+1)*c, p), count)
-            self.equal(binary_count(p, 2*p, 3*p, p), p*p)
-
-    def test_rank4_density(self):
-        for p in (2, 3, 5, 7, 11, 13):
-            zeros = sum((a*d-b*c) % p == 0
-                        for a, b, c, d in itertools.product(range(p), repeat=4))
-            self.equal(zeros, rank4_zeros(p))
-            self.equal(F(zeros, p**4), density(p))
-
-    def test_selberg_weights(self):
-        for p, D in itertools.product((2, 5, 13, 101), (1, 2, 9, 24, 54)):
-            mu, h, G = sieve_data(p, D)
-            lam = weights(mu, h, G, D)
-            self.equal(lam[1], 1)
-            for d in lam:
-                self.check(abs(lam[d]) <= 1, (p, D, d))
-                y = sum(density(m)*lam[m] for m in lam if m % d == 0)
-                self.equal(y, mu[d]*h[d]/G)
-            self.equal(quadratic(lam), 1/G)
-
-    def test_selberg_denominator(self):
-        for p, D in itertools.product((2, 3, 5, 17, 251), (1, 4, 15, 37, 128, 240)):
-            _, h, G = sieve_data(p, D)
-            grouped = radical_sums(p, D)
-            for d, mass in grouped.items():
-                self.check(mass <= h[d], (p, D, d))
-                product = math.prod(F(q**3, (q-1)*(q*q-1))-1 for q in factors(d))
-                self.equal(h[d], product)
-            weak = sum(F(1, j) for j in range(1, D+1) if j % p)
-            sharp = sum(grouped.values())
-            self.check(weak <= sharp <= G, (p, D))
-            # The coefficient before passing to the infinite m sum.
-            L = math.isqrt(D)
-            finite = sum(F(1, m*m) for m in range(1, L+1) if m % p)
-            zeta_factor = (1-F(1, p**2))/6
-            self.check(finite <= PI_LO**2*zeta_factor <= PI_HI**2*zeta_factor
-                       <= finite+F(1, L), (p, L))
-            self.equal((1-F(1, p))*zeta_factor, F((p-1)*(p*p-1), 6*p**3))
-
-    def test_skew_lattices(self):
-        # Compare the fast count with direct enumeration in a small ball.
-        for d, shift in itertools.product((1, 2), ((0, 0, 0, 0), (1, -2, 3, -4))):
-            direct = sum((shift[0]+d*i)**2+(shift[1]+d*(11*j+5*k))**2
-                         + (shift[2]+12*d*k)**2+(shift[3]+17*d*l)**2 <= 18**2
-                         for i, j, k, l in itertools.product(
-                             range(-20, 21), range(-4, 5), range(-2, 3), range(-2, 3)))
-            self.equal(coset_count(18, d, 17, shift), direct)
-        for M, d, R in itertools.product((17, 101, 10**6), (1, 2, 7), (1, 12, 25, 60, 105)):
-            for shift in ((0, 0, 0, 0), (1, -3, 5, 7), (0, 0, 0, M*d//2)):
-                n = coset_count(R, d, M, shift)
-                t = F(R, d)
-                remainder = 1+t+t*t/11+t**3/143
-                volume = t**4/(2*132*M)
-                # An explicit envelope for these finite examples only.
-                for pi in (PI_LO, PI_HI):
-                    self.check(abs(n-volume*pi**2) <= 12*remainder, (R, d, M, shift))
-                if abs(shift[3]) > R and 2*shift[3] <= M*d:
-                    self.equal(n, 0)
-
     def test_weighted_depth_blocks(self):
         # Nested diagonal lattices with long plateaux and missing dyadic bins.
         with localcontext() as ctx:
@@ -350,39 +257,60 @@ class Certificates(unittest.TestCase):
                     bound += 2*C*Decimal(4*B).ln()**2
                 self.check(total <= bound <= 2*C*Decimal(4*max(blocks)).ln()**3/log2, p)
 
-    def test_global_exponents(self):
-        self.check(3 < PI_LO < PI_HI < F(22, 7), PI_HI)
-        self.equal(6*F(3, 2), 9)
-        c, delta = F(1, 1000), F(1, 16)
-        self.equal(2*F(1, 2)*4*3*F(5, 4)*c/delta, 240*c)
-        self.check(240*c*PI_HI**2 < 9, c)
-        self.equal(F(3, 2)+4*delta+c, F(1751, 1000))
-        self.check(F(1751, 1000) < 2, c)
-        for c, delta, sharp, expected in (
-                (F(1, 20), F(1, 5), False, (3*PI_HI**2/4, F(37, 20), F(39, 20))),
-                (F(1, 10), F(5, 24), True, (F(216, 25), F(29, 15), F(59, 30)))):
-            main, first, second = budget(c, delta, sharp)
-            self.equal((main, first, second), expected)
-            self.check(2*delta < F(1, 2), delta)
-            self.check(main < 9 and max(first, second, F(3, 2)+c) < 2, c)
-        self.equal(F(216, 25), F('8.64'))
+    def test_projective_cycles(self):
+        for ell, R in ((13, 12), (17, 12), (19, 12), (29, 24), (37, 36)):
+            counts, totals = projective_counts(ell, R)
+            size = ell*(ell**2-1)
+            self.equal(totals, [size//2]*2)
+            # Nonidentity elements determine a unique pair of eigenlines.
+            split = ell*(ell+1)//2 * (math.gcd(R, ell-1)-1)
+            nonsplit = ell*(ell-1)//2 * (math.gcd(R, ell+1)-1)
+            self.equal(sum(counts), 1+split+nonsplit)
+            for count in counts:
+                self.check(ell*count <= 2*R*(size//2), (ell, R, count))
+        for d in range(1, 13):
+            R = 12*math.lcm(*range(1, d+1))
+            for f in range(1, d+1):
+                for r in range(1, f+1):
+                    if f % r == 0:
+                        self.equal(R % (12*f//r), 0)
 
-        # Count the places above each prime individually before grouping.
-        primes = [n for n in range(2, 48) if factors(n) == [n]]
-        with localcontext() as ctx:
-            ctx.prec = 50
-            logs = {p: Decimal(p).ln() for p in primes}
-            degrees = ((1, 3), (2,), (1, 1, 1))
-            M = sum(map(len, degrees))
-            for support in itertools.combinations(primes[2:], 3):
-                places = [(p, f) for p, fs in zip(support, degrees) for f in fs]
-                active = sum(f*logs[p]/p for p, f in places)
-                grouped = 4*sum(logs[p]/p for p in support)
-                initial = 4*sum(logs[p]/p for p in primes[:M+1])
-                self.check(active <= grouped <= initial, support)
-                roots = sum(f*logs[p]/(Decimal(p).sqrt()-1) for p, f in places)
-                self.check(roots <= 4*sum(logs[p]/(Decimal(p).sqrt()-1)
-                                          for p in primes[:M]), support)
+    def test_squarefree_moments(self):
+        for X in (1, 2, 6, 30, 210, 1024, 2310):
+            first, second, bound = moments(X)
+            divisors = [d for d in range(1, X+1)
+                        if len(set(factors(d))) == len(factors(d))]
+            self.equal(first, sum(F(X//d, d) for d in divisors))
+            self.check(first <= 2*X, X)
+            self.check(second <= bound, X)
+            self.check(sum(F(psi(d), d)**2 for d in divisors) <= second, X)
+            for B in (2, 3, 4):
+                weights = (F(psi(n), n) for n in range(1, X+1))
+                self.check(B*sum(w for w in weights if w > B) <= bound, (X, B))
+
+    def test_plateau_and_slice(self):
+        for p, t in itertools.product((5, 7, 11, 13), (0, 1, 7, 30)):
+            obstruction = p**(t+1)
+            partial = F(0)
+            for k in range(1, 21):
+                modulus = p**(t+k+1)
+                order = modulus // math.gcd(modulus, obstruction)
+                self.equal(order, p**k)
+                partial += F(1, order)
+                self.equal(partial + F(1, p**k*(p-1)), F(1, p-1))
+        for j in range(7, 16):
+            mass, bound = prime_slice(j)
+            self.check(mass <= bound, j)
+            self.check(bound <= F(16*j.bit_length(), j), j)
+
+    def test_ordinary_hecke(self):
+        for p in (5, 7, 11, 13, 17, 19):
+            self.equal(quotient_product(p, p), kronecker(p))
+            for m in range(1, 200):
+                if m % p and len(factors(m)) == len(set(factors(m))):
+                    self.equal(psi(p*m), (p+1)*psi(m))
+                    self.equal(sum(d for d in range(1, p*m+1) if p*m % d == 0),
+                               (p+1)*psi(m))
 
     def test_mutations(self):
         # Every predicate must first accept its unmodified witness.
@@ -407,29 +335,25 @@ class Certificates(unittest.TestCase):
         reject('two-adic roots', lambda n: n >= root_count(1, 2, 5), 4, 2)
         t = hensel(5, 5, 1, 5**5, 25, 2)
         reject('extra Hensel digit', lambda m: t % 5**m == 0, 3, 4)
-        reject('binary split at two', lambda n: binary_count(1, 1, 2, 2) == n, 3, 1)
-        reject('binary content', lambda n: binary_count(3, 6, 9, 3) == n, 9, 3)
-        reject('determinant zeros', lambda n: n == rank4_zeros(7), 385, 392)
-        mu, h, Gp = sieve_data(5, 30)
-        lam = weights(mu, h, Gp, 30)
-        reject('sieve normalization', lambda x: x[1] == 1, lam, {**lam, 1: 0})
-        reject('sieve sign', lambda x: quadratic(x) == 1/Gp, lam, {**lam, 2: -lam[2]})
-        reject('sieve size', lambda x: max(map(abs, x.values())) <= 1, lam, {**lam, 3: 2})
-        mass = radical_sums(5, 30)[2]
-        reject('radical grouping', lambda x: x >= mass, h[2], F(1))
-        reject('zeta factor', lambda x: 1+h[2] == 2*x, F(4, 3), 1)
-        n = coset_count(105, 1, 10**6, (0, 0, 0, 0))
-        lower = 1+105+F(105**2, 11)
-        reject('missing third minimum', lambda x: n <= 12*x, lower+F(105**3, 143), lower)
         reject('depth starts at one', lambda last: sum(F(1, 8) for _ in range(7)) <= F(last, 8),
                7, 6)
-        a, b = F(1, 20), F(1, 10)
-        reject('coarse coefficient', lambda c: 240*PI_HI**2*c < 9, F(1, 1000), F(1, 200))
-        reject('annulus factor', lambda x: x*budget(a, F(1, 5), False)[0] < 9, 1, 2)
-        reject('main threshold', lambda delta: budget(b, delta, True)[0] < 9, F(5, 24), F(1, 5))
-        reject('first error', lambda delta: budget(b, delta, True)[1] < 2, F(5, 24), F(9, 40))
         reject('residue degrees', lambda fs: sum(fs) <= 4, (1, 3), (2, 3))
-        reject('root saving', lambda sharp: budget(b, F(5, 24), sharp)[2] < 2, True, False)
+        counts, totals = projective_counts(13, 12)
+        reject('projective density', lambda c: 13*max(counts) <= c*totals[0], 24, 1)
+        reject('residue cycle power', lambda R: R % (12*5) == 0, 720, 12)
+        first, second, bound = moments(30)
+        reject('first moment', lambda c: first <= 30*c, 2, 1)
+        reject('Euler product', lambda b: second <= b, bound, 30)
+        reject('large weights', lambda b: sum(F(psi(n), n) for n in range(1, 31)
+                                               if psi(n) > b*n) <= bound/2, 2, 0)
+        reject('plateau order', lambda c: 5**9//math.gcd(c, 5**9) >= 5**4, 5**5, 5**6)
+        reject('geometric tail', lambda b: sum(F(1, 5**k) for k in range(1, 9)) <= b,
+               F(1, 4), F(1, 5))
+        mass, bound = prime_slice(12)
+        reject('prime slice', lambda b: mass <= b, bound, F(1, 12))
+        reject('missing branch', lambda n: quotient_product(7, n) == kronecker(7), 7, 6)
+        reject('Hecke degree', lambda n: psi(7*15) == n*psi(15), 8, 7)
+        reject('coprimality', lambda m: psi(7*m) == 8*psi(m), 15, 21)
 
 
 if __name__ == '__main__':

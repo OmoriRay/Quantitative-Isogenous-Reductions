@@ -1,10 +1,10 @@
 # Quantitative Lower Bounds for Isogenous Reductions of Elliptic Curves over Number Fields
 
-Paper 22 by omoriray. Preprint v1.0.0, 2026-12-29. [MIT license](LICENSE).
+Paper 22 by omoriray. Preprint v2.0.0, 2026-12-29. [MIT license](LICENSE).
 
 [Main edition](paper/main.pdf) | [Submission edition](paper/tlms-submission.pdf)
 
-Each edition has 16 pages.
+Each edition has 14 pages.
 
 ## Results
 
@@ -13,18 +13,27 @@ the set of finite places of norm at most x where both curves have good
 reduction and become isogenous over an algebraic closure of the residue
 field. Places of every residue degree count.
 
-**Theorems A and B.** For all sufficiently large x,
+**Theorem A.** For all sufficiently large x, unconditionally,
 
 ```text
-|S(x)| >= C (log x / log log x)^c.
+|S(x)| >= C log x / log log x.
 ```
 
-Theorem A gives c = 1/20. Theorem B gives c = 1/10 by retaining the
-third successive minimum in the sieve remainder and sharpening the
-lower bound for the Selberg denominator. Both estimates are unconditional.
-The positive constant and threshold depend on E, E' and F and are
-ineffective. The estimates persist after deleting any fixed finite set
-of places.
+The constant C > 0 and the threshold depend only on E, E' and F.
+The argument uses qualitative Clozel-Oh-Ullmo equidistribution and
+does not give an explicit threshold. For distinct CM fields, inert
+rational primes give at least a constant times x^(1/[F:Q]) / log x.
+
+**Theorem B.** For non-CM E, let m count the geometric isogeny
+classes of its conjugates. The number of rational primes up to T
+with a supersingular place of any residue degree is
+
+```text
+O((T / log T) (log log T / log T)^(1/(3m))).
+```
+
+Their reciprocal sum converges. This allows a positive proportion
+of squarefree degrees avoiding every such prime.
 
 **Theorem C.** Differentials of homomorphisms and their duals give a
 divisibility bound for Gram determinants, including at ramified places.
@@ -33,11 +42,11 @@ independent lifts yield nearby singular moduli with a common CM field.
 Their heights bound the lifting depth for geometrically non-isogenous
 curves.
 
-**Theorem D.** A rank-four Selberg sieve bounds local intersections
-summed over prime degrees in a dyadic interval. For a varying positive
-definite integral binary form, the proportion of primes in that interval
-represented by the form tends to zero as the product of its successive
-minima grows.
+At ordinary places dividing a sampled degree, the two Frobenius
+branches give separate maps. After the first change in the short
+rank-two lattice, the indices grow at least geometrically. Grouping
+the initial levels by shortest degree allows a second-moment bound
+for the Dedekind psi function divided by its argument.
 
 ## Verify
 
@@ -50,12 +59,12 @@ python -B scripts/verify_certificates.py -v
 Expected summary
 
 ```text
-PASS 26895 checks including 23 rejected mutations
+PASS 21801 checks including 20 rejected mutations
 ```
 
-The eleven test groups cover truncated rings, quadratic congruences,
-local densities, sieve weights and denominators, translated lattices,
-weighted depth sums and the exponent calculations. Each mutation must
+The nine test groups cover Gram divisibility, CM roots, Hensel lifts,
+weighted depths, projective cycle counts, divisor moments, crystalline
+indices, prime slices and ordinary Hecke factors. Each mutation must
 fail a check passed by the original data. These finite computations
 supplement the proofs of the asymptotic estimates.
 
@@ -72,4 +81,7 @@ tectonic --only-cached --keep-logs paper/tlms-submission.tex
 
 The TeX sources are byte-identical. Each PDF is written beside its source.
 For reproducible build timestamps, set `SOURCE_DATE_EPOCH=1798502400`
-(the release date at midnight UTC) before running Tectonic.
+(the preprint date at midnight UTC) before running Tectonic.
+
+Run `node .github/check.mjs` to check metadata, source equality,
+references, the certificate summary and both cached builds.

@@ -2,7 +2,7 @@
   "title": "Quantitative Lower Bounds for Isogenous Reductions of Elliptic Curves over Number Fields",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-29",
   "creators": [
     {
@@ -10,13 +10,13 @@
     }
   ],
   "license": "MIT",
-  "description": "For two elliptic curves over any number field, we give unconditional lower bounds with exponents 1/20 and 1/10 in log x / log log x for the number of common good places of norm at most x with geometrically isogenous reductions. We bound simultaneous lifting depths by comparing two complex multiplication lifts and sieve prime degrees on lattices of homomorphisms.",
+  "description": "For two elliptic curves over any number field, we give an unconditional lower bound of order log x / log log x for common good places of norm at most x with geometrically isogenous reductions. The proof combines supersingular sparsity, squarefree Hecke degrees and simultaneous CM approximation.",
   "keywords": [
     "elliptic curves",
     "isogenous reductions",
     "complex multiplication",
     "crystalline cohomology",
-    "Selberg sieve",
+    "supersingular primes",
     "modular polynomials"
   ]
 }

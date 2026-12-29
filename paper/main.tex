@@ -7,44 +7,39 @@
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \newtheorem{lemma}{Lemma}[section]
-\newtheorem{proposition}[lemma]{Proposition}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\End}{End}
 \DeclareMathOperator{\covol}{covol}
 \DeclareMathOperator{\ord}{ord}
-\DeclareMathOperator{\rad}{rad}
 \DeclareMathOperator{\im}{Im}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\F}{\mathbb F}
-\newcommand{\cP}{\mathcal P}
 \newcommand{\cS}{\mathcal S}
 \newcommand{\papertitle}{Quantitative Lower Bounds for Isogenous Reductions of Elliptic Curves over Number Fields}
 \hypersetup{pdftitle={\papertitle},pdfauthor={omoriray}}
 \title[Quantitative bounds for isogenous reductions]{\papertitle}
 \author{omoriray}
-\date{December 29, 2026 (v1.0.0)}
-\subjclass[2020]{Primary 11G05; Secondary 11G15, 11N36, 14G40}
+\date{December 29, 2026 (v2.0.0)}
+\subjclass[2020]{Primary 11G05; Secondary 11G15, 11R45, 14G40}
 \keywords{Isogenous reductions, elliptic curves, lifting homomorphisms,
-complex multiplication, prime values of quadratic forms}
+complex multiplication, supersingular primes}
 \begin{document}
 \begin{abstract}
 \normalsize
-For two elliptic curves over a number field we give an unconditional
-lower bound of order $(\log x/\log\log x)^{1/10}$ for the number of
-common good places of norm at most $x$ at which their reductions are
-geometrically isogenous. We sample Hecke correspondences of prime
-degree. Two independent homomorphisms lifting to the same depth
-produce two nearby singular moduli with a common CM field. This
-bounds the depth, weighted by the logarithm of the residue cardinality,
-in terms of the first two minima. A determinant estimate controls the
-third minimum and the covolume. We combine these bounds with a
-four-dimensional Selberg sieve and a bound for the prime values
-of varying binary forms. The constants are ineffective.
+We prove an unconditional lower bound of order $\log x/\log\log x$
+for the number of common good places of norm at most $x$ where two
+elliptic curves over a number field become geometrically isogenous.
+A bound for the number of rational primes supporting supersingular reduction in
+any residue degree permits sampling a positive proportion of squarefree
+Hecke degrees. At ordinary places dividing the degree we separate the
+two Frobenius branches. Simultaneous CM approximation bounds the depth
+of two independent lifts. We sum levels of constant short lattice by
+grouping places with the same shortest degree.
 \end{abstract}
 \maketitle
 
@@ -64,41 +59,136 @@ Here the subscript $0$ denotes the special fiber and $\sim$ denotes
 isogeny. All logarithms are natural.
 
 \begin{theorem}[Main theorem]\label{thm:A}
-For every such triple there are $C>0$ and $x_0>e$ such that
+For every such pair there are $C>0$ and $x_0>e$, depending only on
+$E,E',F$, such that unconditionally
 \[
- |\cS_{E,E',F}(x)|\ge C
- \left(\frac{\log x}{\log\log x}\right)^{1/20}
+ |\cS_{E,E',F}(x)|\ge C\frac{\log x}{\log\log x}
  \qquad(x\ge x_0).
 \]
 \end{theorem}
 
-\begin{theorem}[Strengthened exponent]\label{thm:B}
-For the same triples, with possibly different constants,
-\[
- |\cS_{E,E',F}(x)|\ge C'
- \left(\frac{\log x}{\log\log x}\right)^{1/10}
- \qquad(x\ge x'_0).
-\]
-\end{theorem}
-
-Both results are unconditional. The constants and thresholds may
-depend on $E,E',F$ and are ineffective through Siegel's theorem.
-Deleting a fixed finite set of places
-changes only the constants and threshold.
-
 Elkies's work on supersingular primes \cite{Elk87,Elk91} provides
 a precedent for exploiting varying degrees. Charles \cite{Charles}
-proved infinitude for the pair problem. David, Fu and Wang
-\cite[Theorem~1.1]{DFW} obtained a lower bound of order
-$(\log\log x)^\eta$ for every $0<\eta<1/2$. We use their organization
-of the local contributions. Restricting to prime degrees $N$ reduces
-the degree of the modular polynomial in either variable to $N+1$.
-This removes $\log_3 x=\log\log\log x$ from the scale denominator
-in the norm cutoff. It also creates a difficulty. A set of exceptional
-degrees of density zero among integers could contain every prime.
+proved infinitude for pairs. For CM pairs Assing, Li, Wang and Xia
+\cite{ALWX} (2025) give polynomial lower bounds in a prescribed
+isogeny degree for the count of rational primes. For the norm cutoff
+here David, Fu and Wang \cite[Theorem~1.1]{DFW} (2026) obtained
+$(\log\log x)^{1/2-\varepsilon}$ for every $0<\varepsilon<1/2$.
+We follow their division into local contributions.
 
-We first state the local estimates. From now until descent assume
-that the curves are geometrically non-isogenous. At a common good
+If the curves are geometrically isogenous, specialization and the
+prime ideal theorem give the result. This includes CM by the same
+quadratic field, by commensurability of lattices up to scaling.
+For distinct CM fields the rational primes inert in both have
+density $1/4$ by Chebotarev. At common good places over these primes
+both reductions are supersingular by Deuring's criterion
+\cite{Deuring}, hence geometrically isogenous. Restricting to
+$p\le x^{1/d_F}$ gives $\gg x^{1/d_F}/\log x$ places. Indeed in the
+compositum of the two CM fields these primes have degree two.
+
+We may thus take $E$ non-CM and the pair geometrically non-isogenous.
+At scale $Y$ we sample $\gg Y$ degrees with total finite intersection
+mass $\gg Y^2\log Y$. Theorem~\ref{thm:B} controls the cost of
+supersingular places, while Theorem~\ref{thm:C} and a second moment
+control the contribution from two independent short maps. This forces
+$\gg Y$ places of log norm $O(Y\log Y)$. The proof uses no Selberg
+sieve, no binary prime-support lemma of Zaman, no Siegel lower bound
+for $L(1,\chi)$ and no HMR conjecture. We use the equidistribution
+theorem of Clozel, Oh and Ullmo qualitatively and claim no effective
+threshold $x_0$.
+
+\section{Supersingular reduction in arbitrary residue degree}
+
+\begin{theorem}[Supersingular sparsity]\label{thm:B}
+For non-CM $E/F$ let $m$ count the geometric isogeny classes of its
+conjugates under all embeddings of $F$. Let $\Sigma$ consist of the
+rational primes admitting at least one good supersingular place of
+$E$ above them. Then
+\[
+ \pi_E^{\mathrm{ss}}(T)=\#(\Sigma\cap[1,T])
+ \ll_{E,F}\frac{T}{\log T}
+ \left(\frac{\log\log T}{\log T}\right)^{1/(3m)}.
+\]
+For any fixed $0<\kappa<1/(3m)$ we have
+\[
+ \sum_{p\in\Sigma}1/p<\infty,\qquad
+ \sum_{\substack{p\in\Sigma\\p\le T}}\frac{\log p}{p}
+ \ll_{E,F,\kappa}(\log T)^{1-\kappa}.
+\]
+\end{theorem}
+\begin{proof}
+Choose representatives $E_i$ including $E$ and an isogeny from
+each conjugate of each $E_i$ to its class representative. Fix a
+finite Galois extension $K/\Q$ containing $F$ over which all these
+data are defined. For $\ell$ avoiding the degrees choose torsion
+bases. Transport by $\sigma$ followed by the chosen isogeny
+$ {}^\sigma E_i\to E_{\sigma i}$ defines
+\[
+ \overline\rho_\ell:G_{\Q}\longrightarrow
+ \mathrm{PGL}_2(\F_\ell)^m\rtimes S_m .
+\]
+Two composites with the same endpoints are rational multiples since
+the rational Hom space has dimension one. Their degrees are $\ell$-units
+so the multiplier is an $\ell$-unit. This proves the composition law
+projectively, and continuity follows from the finite data. On $G_K$
+the action is the ordinary product action projectivized.
+By Serre's open image theorem \cite{Serre72} for $m=1$ and Lombardo
+\cite[Theorem~1.1]{Lombardo} for $m\ge2$, the image $G_\ell$ contains
+$\mathrm{PSL}_2(\F_\ell)^m$ for all large $\ell$. Indeed the open
+adelic image in the common-determinant group contains the full special
+linear factors outside a finite set. Thus $|G_\ell|\asymp\ell^{3m}$.
+
+Choose a prime of $\overline\Q$ above a witnessing $v\mid p$,
+excluding $\ell$ and finitely many fixed primes of ramification or
+bad reduction. A rational arithmetic Frobenius $\sigma$ there has
+$\sigma^{f_v}$ fixing $F$ and acting on $E[\ell]$ by Frobenius at $v$.
+The cycle of $\sigma$ on the class of $E$ has length $r\mid f_v$ and cycle product
+$B$ with $B^{f_v/r}$ equal to this projective action.
+The supersingular eigenvalue ratio is a root of unity by Kronecker's
+theorem (both slopes are $1/2$, so the ratio is a unit with all
+complex absolute values one). It lies in a field of degree at most
+two, hence its order divides 12. Frobenius acts semisimply on the
+rational Tate module since it belongs to the center of the semisimple
+endomorphism algebra over the finite field. Its twelfth power is
+therefore scalar also modulo $\ell$. Thus $B^R=1$ for
+$R=12\operatorname{lcm}(1,\ldots,d_F)$.
+
+Let $C_\ell$ require this condition on some cycle. It is conjugacy
+stable. For $\ell>R$ all such products are semisimple. There are
+$O_R(1)$ eigenvalue ratios and two torus types (split and nonsplit).
+In each fixed torus the ratio determines the projective element up
+to inversion, and the centralizer contains that torus of order
+$\ell\pm1$. Thus there are $O_R(\ell^2)$ possibilities.
+Within a coset of the product of special projective groups, fix
+all but one component of a specified cycle. The product varies
+bijectively over a coset of $\mathrm{PSL}_2(\F_\ell)$. A union bound
+gives $|C_\ell|/|G_\ell|\ll_{E,F}\ell^{-1}$.
+
+The fixed field of the kernel has degree $n=|G_\ell|$ and ramifies
+only over $\ell$ and a fixed set by good reduction \cite{ST}.
+Serre \cite[Proposition~5]{Serre81} gives $\log|D|\ll n\log\ell$
+for its discriminant. Thorner and Zaman \cite[Theorem~1.1]{TZ}
+give, upon summing their uniform bound over the classes in $C_\ell$,
+\[
+ \pi_{C_\ell}(T)\ll\frac{|C_\ell|}{|G_\ell|}\operatorname{Li}(T)
+ \quad\text{if}\quad \log T\ge c(\log|D|+n\log n)
+\]
+for a sufficiently large absolute $c$. A possible exceptional zero
+$\beta$ causes no loss since
+$\operatorname{Li}(T)-\theta\operatorname{Li}(T^\beta)
+\le2\operatorname{Li}(T)$ for $\theta=0,\pm1$ in this range.
+Take a prime between $H$ and $2H$ with
+$H=c_0(\log T/\log\log T)^{1/(3m)}$ and $c_0$ sufficiently small.
+This meets the threshold and proves the count after adding $O(1)$
+excluded primes. Partial summation with
+$\pi_E^{\mathrm{ss}}(t)\ll t/(\log t)^{1+\kappa}$ gives both sums.
+\end{proof}
+
+\section{Homomorphisms over truncated valuation rings}
+
+Put $y=j(E)$ and $z=j(E')$.
+For the local results we assume only geometric non-isogeny,
+allowing either curve to have CM. At a common good
 place put $p=p_v$, $k=\overline{k_v}$ and let $W_v$ be the ring of
 integers of the completed maximal unramified extension of $F_v$.
 With uniformizer $\varpi_v$ it has $\ord_{\varpi_v}p=e_v$.
@@ -113,7 +203,7 @@ $\sqrt Q$, $P_n=\mu_1\mu_2$ and $T_n=\mu_1\mu_2\mu_3$ whenever
 defined. Covolumes use the same Euclidean structure.
 
 \begin{theorem}[Differential Gram divisibility and weighted depth]\label{thm:C}
-For all $p\ge2$ and all $e_v$, the integral Gram matrix of
+\textup{(i)} For all $p\ge2$ and all $e_v$, the integral Gram matrix of
 $B(u,w)=Q(u+w)-Q(u)-Q(w)$ on $r=3,4$ independent elements of $H_n$
 has determinant divisible by $p^{\lceil s(r-2)/e_v\rceil}$. Hence
 \[
@@ -123,62 +213,21 @@ has determinant divisible by $p^{\lceil s(r-2)/e_v\rceil}$. Hence
 \]
 whenever the indicated minima exist, with the covolume bound
 restricted to rank four.
-For $e_v=1$, $p\ge5$ and rank at least two,
+
+\textup{(ii)} For $e_v=1$, $p\ge5$ and rank at least two,
 \begin{equation}\label{eq:depth}
  (n+1)\log q_v\ll_{E,E',F} P_n\log^2(2P_n).
 \end{equation}
-This holds for both ordinary and supersingular reductions.
-The dependence on the pair cannot in general be dropped, even
-after omitting one cyclic degree at a place.
+This holds for ordinary and supersingular reductions alike.
+More precisely, for $u,w$ realizing the first two minima put
+$D_*=B(u,w)^2-4P_n^2$ and $h_*=v_p(D_*)$. If $s>h_*$,
+then $h_*$ is even and $\widehat u w,w\widehat u$ lift on
+two CM curves over $W_v$ with common CM field $\Q(\sqrt{D_*})$,
+agreeing with the given curves modulo $p^{s-h_*/2}$.
+
+\textup{(iii)} The dependence on the pair cannot in general be dropped, even
+after omitting one cyclic degree at a place, as witnessed at $p=7$ by degrees $13,17$.
 \end{theorem}
-
-For $Y\ge2$ let $\cP(Y)$ denote the primes in $(Y,2Y]$. For common good $v$ put
-\[
- y=j(E),\quad z=j(E'),\qquad
- I_v(N)=\log q_v\,\ord_{\varpi_v}\Phi_N(y,z),
-\]
-with $\Phi_N$ the classical cyclic modular polynomial. Fix a finite
-set $S_0$ of common good places containing all such places above
-$2,3$ or ramified over $\Q$. Write $r_n$ for the dimension of the
-rational span of the vectors in $H_n$ with $Q\le2Y$. For $D>1$ put
-\[
- g(\ell)=\ell^{-1}+\ell^{-2}-\ell^{-3},\quad
- h_4(\ell)=g(\ell)/(1-g(\ell)),\quad
- G_p(D)=\sum_{\substack{d\le D\\p\nmid d}}\mu^2(d)h_4(d)
-\]
-where $g,h_4$ are extended multiplicatively on squarefree numbers
-and $\mu$ is the Moebius function. All sums with $\mu^2$ below
-are restricted to squarefree indices.
-
-\begin{theorem}[Local dyadic intersection sum and prime support]\label{thm:D}
-For each $Y$ and common good $v\notin S_0$, one may omit at
-most one further prime $N_v=N_v(Y)$ besides $p$, independently
-of $D$. For every $1<D\le Y^{1/4}$ one then has
-\begin{align}
- \sum_{\substack{N\in\cP(Y)\\ N\ne p,N_v}} I_v(N)
- &\le \frac{3\pi^2 Y^2\log q_v}{4G_p(D)}
-       \sum_{r_n=4}\frac1{\covol(H_n)}
-       +O_{E,E',F}(\mathcal E_v),\label{eq:local}\\
- \mathcal E_v&=Y\log^3(2Y)+Y^{3/2}
-   +\log q_v\sum_{r_n=4}
-       \left(YD^4+\frac{Y^{3/2}D^2}{T_n}\right).\notag
-\end{align}
-The denominator satisfies
-\[
- G_p(D)\ge\zeta(2)(1-p^{-1})(1-p^{-2})\log D-O(1)
-\]
-uniformly in $p$. If $L_Y$ is a positive definite integral binary
-quadratic lattice with $\mu_1(L_Y)\mu_2(L_Y)\to\infty$, then
-$\#(\cP(Y)\cap Q(L_Y))=o(Y/\log Y)$ as $Y\to\infty$.
-\end{theorem}
-
-The proof of Theorem~\ref{thm:A} uses a weaker denominator and
-discards the factor $1/T_n$ in the sieve error. For
-Theorem~\ref{thm:B} both savings matter. The distinction between
-$r_n$ and the full lattice rank will also be essential at the fixed
-places in $S_0$.
-
-\section{Homomorphisms over truncated valuation rings}
 
 \subsection{The filtration}
 Rigidity of homomorphisms of abelian schemes over nilpotent
@@ -262,50 +311,16 @@ problem also treated via Serre--Tate theory \cite{Katz}.
 In particular a fixed lift determines a line over $W$ by inverse
 limit, since compatible generators can be chosen successively.
 
-\begin{proposition}[Two Smith exponents]\label{prop:smith}
-At an unramified supersingular pair with $p\ge5$,
-\[
- [H_0:H_n]\ge p^{2n},\qquad \covol(H_n)\ge p^{2n+1}/4.
-\]
-\end{proposition}
-\begin{proof}
-By \cite[Lemma~42.1.11]{Voight} there is a separable isogeny
-between the special fibers. Its degree is prime to $p$, since
-the source has no geometric point of order $p$. Composition
-with its dual identifies $H_0\otimes\Z_p$
-with the maximal order of the local quaternion division algebra,
-scaling degree by a unit. In the presentation
-$\mathcal O_U+\mathcal O_U\Pi$ for the unramified quadratic
-$U=\Q_p(\sqrt u)$, $\Pi^2=p$, $\Pi a=\bar a\Pi$, the reduced norm is
-\[
- x_1^2-ux_2^2-px_3^2+pux_4^2,
-\]
-with $u$ a nonsquare unit. Hence $B$ has elementary divisor
-valuations $0,0,1,1$. Every lift of a nonzero element of the
-two-dimensional radical modulo $p$ has degree of valuation one,
-by anisotropy of $x_3^2-ux_4^2$ modulo $p$.
-
 Choose bases with the Hodge lines first. The lower left entry
 $C$ of crystalline pullback gives a $\Z_p$-linear map
 $H_0\otimes\Z_p\to pW$. The lifting criterion says
-$H_n=\{u\in H_0:C(u)\in p^{n+1}W\}$. For an integral lift of a
-nonzero radical vector, both the map and its dual are inseparable,
-since a supersingular elliptic curve has no geometric points of
-order $p$. Thus both differentials vanish modulo $p$. A lift to
-$W/p^2$ would give $Q(u)=0\bmod p^2$ by the differential identity,
-a contradiction. Therefore $C/p$ modulo $p$ is injective on the
-radical. For integral lifts of a basis, a linear combination with
-coefficients in $\Z_p$ can satisfy the level condition only if
-both coefficients belong to $p^n\Z_p$. Indeed if their minimum
-valuation were $t<n$, division by $p^t$ would give a nonzero
-radical vector killed by $C/p$ modulo $p$. The two lifts thus generate a copy of
-$(\Z/p^n)^2$ in $H_0/H_n$. Multiply the resulting index bound
-by $\covol(H_0)\ge p/4$.
-\end{proof}
+$H_n=\{u\in H_0:C(u)\in p^{n+1}W\}$.
 
-This refinement replaces $1/(p-1)$ by $p/(p^2-1)$ in a sum over
-levels. Their difference is $O(p^{-2})$, so we will only need the
-differential estimate.
+\emph{Remark.} At a supersingular pair the maximal order norm
+\cite[Chapter~42]{Voight} has two radical directions modulo $p$
+with norm of valuation one on primitive combinations. Both differentials
+vanish there, so $C/p$ is injective modulo $p$ on the radical by
+the differential identity modulo $p^2$. Hence $[H_0:H_n]\ge p^{2n}$.
 
 \section{Two nearby singular moduli}
 
@@ -470,8 +485,170 @@ independent cyclic maps of the other degree. Their product of
 lengths is at most $17$, whereas the weighted depth is $T\log7$.
 This completes Theorem~\ref{thm:C}.
 
-\section{Lattice counts and moving binary forms}
 
+\section{Squarefree degrees and local intersections}
+
+For the proof of Theorem~\ref{thm:A} take $E$ non-CM and assume temporarily that both
+curves are semistable everywhere and $y,z\notin\{0,1728\}$. Put
+$L=\log Y$ and $e_N=\psi(N)=N\prod_{\ell\mid N}(1+1/\ell)$,
+the number of cyclic subgroups of order $N$ in characteristic zero.
+Products indexed by $\ell$ run over primes. For $w(N)=e_N/N$ we have
+\begin{align}
+ \sum_{N\le X}w(N)&=\sum_{d\le X}\frac{\mu^2(d)}d
+ \lfloor X/d\rfloor\ll X,\notag\\
+ \sum_{N\le X}w(N)^2&\le X\prod_\ell
+ (1+2/\ell^2+1/\ell^3)\ll X.\label{eq:moment}
+\end{align}
+Indeed expand the products over squarefree divisors, using
+$(1+1/\ell)^2-1=2/\ell+1/\ell^2$ in the second.
+
+Let $S_0$ consist of common good places over $2,3$, ramified places
+of common good reduction and common good places where either invariant
+reduces to $0$ or $1728$. This set is finite. Let $S$ be the union of
+the primes below $S_0$ and $\Sigma$ from Theorem~\ref{thm:B}. Sample
+\[
+ \mathcal A(Y)=\{Y<N\le2Y:\mu^2(N)=1,\quad
+ \ell\mid N\Rightarrow\ell\notin S,\quad e_N\le KY\}.
+\]
+Without the size constraint on $e_N$ the density is
+$\prod_{\ell\in S}(1-1/\ell)\prod_{\ell\notin S}(1-1/\ell^2)>0$.
+Indeed apply the Chinese remainder theorem up to a fixed cutoff and
+bound the omitted proportion by the tails of the corresponding
+convergent sums. The first moment excludes at most $O(Y/K)$ more
+integers, so fix $K$ large enough that $|\mathcal A(Y)|\gg Y$.
+
+For common good $v$ put $I_v(N)=\log q_v\,\ord_{\varpi_v}\Phi_N(y,z)$,
+where $\Phi_N$ is the cyclic modular polynomial, with $\Phi_1=X-Z$
+in variables $X,Z$. All values are nonzero by non-isogeny.
+Define the full set before any deletion by
+\[
+ \Omega=\{v\text{ common good},\ v\notin S_0:
+              I_v(N)>0\text{ for some }N\in\mathcal A(Y)\},
+ \qquad M=|\Omega|.
+\]
+
+\subsection{Norm cutoff}
+The coefficient height bound of Breuer and Pazuki
+\cite[Theorem~1.1]{BP} gives $h(\Phi_N)\ll e_N\log(2N)$ for
+the logarithm of the largest absolute coefficient. Evaluating
+the at most $(e_N+1)^2$ monomials, using the ultrametric
+inequality at the finite places, gives
+\[
+ h(\Phi_N(y,z))\le h(\Phi_N)+e_N(h(y)+h(z))+2\log(e_N+1).
+\]
+This estimate holds
+for every $N\ge2$, and the same order of bound holds for $N=1$.
+In particular, summing contributions to the reciprocal height gives
+\begin{equation}\label{eq:budget}
+ \sum_{v\ {\rm good}} I_v(N)\le d_F h(\Phi_N(y,z))
+ \ll_{E,E',F} e_N\log(2N).
+\end{equation}
+For any sampled degree the right side is $O(YL)$. Thus
+\begin{equation}\label{eq:norm}
+ \log q_v\ll_{E,E',F}Y\log Y\qquad(v\in\Omega).
+\end{equation}
+
+\subsection{Prime-to-characteristic intersections}
+For squarefree $N>1$ with $p\nmid N$, the $e_N$ geometric cyclic subgroups
+extend uniquely over the strictly henselian ring $W_v$ by finite
+etaleness. The roots of $\Phi_N(y,X)$ with multiplicity are the
+$j(E/C)$ for these subgroups. The Gross--Zagier identity
+\cite[Proposition~2.3]{GZ}, as in \cite[Section~4.2]{Charles}
+and \cite[(5.2)]{DFW}, gives in uniformizer normalization
+\[
+ \ord_{\varpi_v}(j(E/C)-z)=
+ \frac12\sum_{n\ge0}\#\operatorname{Iso}_{R_{n+1}}(E/C,E').
+\]
+The isomorphisms preserve origins. Every homomorphism of degree
+$N$ at this level is an isogeny with finite etale kernel, by the
+fiber criterion for isogenies and invertibility of $N$. Its kernel is cyclic by squarefreeness. It
+factors uniquely through the corresponding quotient followed by
+one of the indicated isomorphisms. Consequently
+\begin{equation}\label{eq:half}
+ I_v(N)=\frac{\log q_v}{2}\sum_{n\ge0}
+              \#\{u\in H_n:Q(u)=N\}.
+\end{equation}
+At residual $j=0,1728$ extra automorphisms change the count,
+leaving the coefficient $1/2$ unchanged. At any one level the
+count is at most $24e_N$, by rigidity and the special-fiber
+automorphism bound. For related local intersection theory see
+Gross and Keating \cite{GK}.
+
+\begin{lemma}[Ordinary intersections]\label{lem:ordinary}
+If $N=pm\in\mathcal A(Y)$ and $v\mid p$ is common good, then
+\[
+ I_v(N)\le\log q_v\sum_{n\ge0}\#\{u\in H_n:Q(u)=N\}.
+\]
+In particular every place in $\Omega$ has geometrically isogenous
+reductions.
+\end{lemma}
+\begin{proof}
+Here $v\notin S_0$, $E$ is ordinary at $v$ and $(p,m)=1$.
+For each subgroup $D\subset E'[m]$ of order $m$ put
+$\pi_D:E'\to B=E'/D$. These quotients exist over $W_v$ by etaleness.
+Coprime composition in characteristic zero gives
+\[
+ \Phi_{pm}(X,z)=\prod_{|D|=m}\Phi_p(X,j(E'/D)).
+\]
+Indeed each cyclic kernel has a unique order-$m$ part and every
+composite has cyclic kernel. Both polynomials are monic in $X$.
+
+Consider a factor with positive valuation. The Kronecker
+congruence is
+\[
+ \Phi_p(X,Z)\equiv (X^p-Z)(X-Z^p)\pmod p .
+\]
+Indeed on substituting $X=j(q)$ the first quotient has invariant
+$j(q^p)$ and the other $p$ have invariants
+$j(\zeta_p^b q^{1/p})$. Reduce the product in Laurent series
+modulo $1-\zeta_p$, so all the latter become equal and their
+product of linear factors becomes $Z^p-j(q)$. The first factor
+becomes $Z-j(q)^p$. Substitution is injective on polynomials in
+$X$ over $\F_p$ by the pole of $j(q)$.
+Thus one reduction is a Frobenius twist of the other, so $B$
+and hence $E'$ are ordinary. Moreover the residual value
+of $j(B)$ avoids $0,1728$ since Frobenius fixes both.
+
+Work in the completed local ring of the two $j$-lines at the
+residual pair, a power series ring in two parameters over $W_v$.
+At these nonexceptional points $j$ is a deformation coordinate.
+Indeed in short Weierstrass form both coefficients are units, and
+for two equations with equal $j$, the ratios $a,b$ of the
+linear and constant coefficients satisfy $a^3=b^2$. Take a square
+root $u$ of $b/a$ by strict henselianity. Then $u^4=a$ and $u^6=b$,
+giving an isomorphism also over each truncation. One may take a universal local
+equation with coefficients $3j/(1728-j),2j/(1728-j)$.
+
+Quotient by the connected part of ordinary $p$-torsion gives
+a Frobenius lift $F_p$ on each disk \cite[p.~7]{BG}, by formation
+on the nilpotent thickenings and passage to the limit. Its reduction
+is the $p$th power map. In this ring
+\[
+ \Phi_p(X,Z)=U(X,Z)(Z-F_p(X))(X-F_p(Z))
+\]
+with $U$ a unit. In fact each graph through the point annihilates
+the modular relation by the quotient isogeny (one can pass to the
+generic fiber of the universal equation over the complete ring).
+Its defining equation generates a prime ideal by substitution.
+When both occur their reductions have independent gradients
+$(0,1),(1,0)$, so the prime factors are distinct and their product
+divides. A missing graph gives a unit factor. Kronecker's congruence
+now makes the residual quotient a unit, proving the assertion.
+
+A branch of valuation $h$ gives for each $1\le s\le h$ an isomorphism
+of the canonical quotient with the opposite curve modulo $p^s$.
+This yields a map $\lambda:E\to B$ of degree $p$, dualizing on the
+reverse branch. Compose to form $\phi=\widehat\pi_D\lambda\in H_{s-1}$.
+At fixed $s$ choose one isomorphism for each contributing branch.
+The special fiber of $\widehat\phi=\widehat\lambda\pi_D$ recovers
+$D$ as the prime-to-$p$ part of its kernel, determining its unique
+etale lift. The $p$-part of the kernel of $\phi$ is connected on the
+forward branch and etale on the reverse branch. Thus distinct choices
+of $(D,\text{branch})$ give distinct maps. Sum over $s$ and use
+\eqref{eq:half} for the remaining assertion.
+\end{proof}
+
+\subsection{Short vectors and fixed places}
 For a Euclidean lattice $L$ let $\mu_i$ denote its successive
 minima, $U_j=\prod_{i\le j}\mu_i$, $U_0=1$, and $B_R$ the closed
 ball of radius $R$ about zero. All dimensions below are at most
@@ -487,282 +664,36 @@ radius $(1+j/2)R$ in the span. Comparing volumes gives
 \end{equation}
 also for $j=0$, when the count is one.
 
-\begin{lemma}[Translated cosets]\label{lem:coset}
-For a rank-four lattice, any translate, and $d>0$,
-\[
- \#((z_0+dL)\cap B_R)=
- \frac{\pi^2 R^4}{2d^4\covol(L)}
- +O\left(\sum_{j=0}^3\frac{R^j}{d^jU_j}\right)
-\]
-with an absolute constant.
-\end{lemma}
-\begin{proof}
-If $d\mu_4\le2R$, the symmetric difference between the ball and
-the union of cells centered at the counted points lies in the
-boundary layer of thickness $2d\mu_4$. Its volume is
-$O(R^3d\mu_4)$ by subtracting fourth powers with inner radius
-truncated at zero. Divide by $d^4\covol(L)\asymp d^4U_4$.
-If $d\mu_4>2R$, subtract a counted point if one exists. All the
-differences belong to $dL\cap B_{2R}$, of span dimension at most
-three. Apply \eqref{eq:count}. The proposed volume term is itself
-$O(R^3/(d^3U_3))$. This also treats the empty translate. A linear
-change taking a positive definite ellipsoid to a ball changes the
-lattice and its covolume together, so the estimate has no hidden
-dependence on the shape.
-\end{proof}
+Let $r_n$ be the dimension of the rational span of the short vectors
+in $H_n$, those with $Q\le2Y$. At the first level with $r_n=1$,
+intersect this line with $H_0$ to get $\Z\phi_0$. By nesting, all
+later short vectors have degree $b^2Q(\phi_0)$ for integral $b$.
+Squarefreeness forces $|b|=1$ for sampled degrees. Delete $Q(\phi_0)$
+from the sample if present, at most one deletion per active place.
 
-\begin{lemma}[Moving binary prime support]\label{lem:binary}
-Let $L=L_Y$ have rank two and positive definite integral degree
-form $Q$. If $U_2\to\infty$ then
-$\#(\cP(Y)\cap Q(L))=o(Y/\log Y)$.
-\end{lemma}
-\begin{proof}
-In an integral basis write $Q=ax^2+bxy+cy^2$ and
-$-A=b^2-4ac$. A content $k>1$ forces any represented prime to
-equal $k$. In the primitive case
-$A=4\covol(L)^2\asymp U_2^2$. If $U_2>\log^2 Y$,
-\eqref{eq:count} and $\mu_1\ge1$ give at most
-$O(1+\sqrt Y+Y/U_2)=o(Y/\log Y)$ vectors.
-
-Otherwise $A\ll\log^4 Y$. Replace the form by a properly equivalent
-reduced one, so $|b|\le a\le c$. Apply the unconditional part of
-Zaman \cite[Theorem~1.1]{Zaman} with parameter $\epsilon=1/4$
-and $X=2Y$. Its condition $X\ge(A^2/a)^{1+\epsilon}$ holds for
-all sufficiently large $Y$. The parameter
-$((3/2+\epsilon/2)\log A-\log a)/\log X$ is $o(1)$ and the
-symmetry factor is at most one. Thus the number of distinct
-represented primes up to $2Y$ is $\ll Y/(h(-A)\log Y)$, with
-$h(-A)$ the proper class number.
-
-Write $-A=f^2D_K$ with $D_K$ fundamental. The order class number
-formula \cite[Theorem~7.24]{Cox} gives
-\[
- h(-A)=\frac{h(D_K)f}{[\mathcal O_K^\times:\mathcal O_f^\times]}
- \prod_{\ell\mid f}\left(1-\frac{\chi_{D_K}(\ell)}{\ell}\right).
-\]
-The unit index is at most three. The product is
-$\gg_\epsilon f^{-\epsilon}$, since $1-1/\ell\ge\ell^{-\epsilon}$
-outside a fixed finite set. Siegel \cite{Siegel} gives
-$h(D_K)\gg_\epsilon |D_K|^{1/2-\epsilon}$, hence
-$h(-A)\gg_\epsilon A^{1/2-\epsilon}$. Taking $\epsilon=1/4$
-finishes the proof even when $U_2$ tends to infinity arbitrarily
-slowly.
-\end{proof}
-
-For comparison, the local zero count at an odd prime for a
-primitive binary form is $2\ell-1$, $1$ or $\ell$ according as
-the discriminant is a nonzero square, a nonsquare or zero modulo
-$\ell$. Indeed the zero set consists of two lines, the origin
-or a single line. If all coefficients vanish the count is
-$\ell^2$. At two, for a nonzero reduction, even $b$ gives a
-square of a nonzero linear form, hence two zeros. For odd $b$
-the count is one when $a,c$ are both odd and three otherwise,
-by testing the three nonzero vectors. The proof above avoids
-estimating a product of these densities as the discriminant varies.
-
-\section{A sieve on the degree lattice}
-
-Suppose $H_n=L$ has rank four. For every prime $\ell\ne p$ the
-inclusion $p^nH_0\subset L$ identifies $L/\ell L$ with
-$H_0/\ell H_0$. Restriction to $\ell$-torsion maps this last
-space injectively to $\Hom(E_{v,0}[\ell],E'_{v,0}[\ell])$,
-since killing all $\ell$-torsion implies factorization through
-$[\ell]$. Both spaces have dimension four. Choosing symplectic
-bases for the same primitive root of unity, the Weil pairing
-identity identifies $Q\bmod\ell$ with the determinant. Thus even
-at $\ell=2$ the zero count is
-\[
- \ell^4-(\ell^2-1)(\ell^2-\ell)=\ell^3+\ell^2-\ell.
-\]
-By the Chinese remainder theorem the fraction of zeros modulo
-squarefree $d$ prime to $p$ is $g(d)$.
-
-\subsection{Counting in the annulus}
-The volume of $Y<Q\le2Y$ is $3\pi^2Y^2/2$. Put
-$V=3\pi^2Y^2/(2\covol(L))$. The number of vectors in the annulus
-with $d\mid Q$ is $g(d)V+r_d$. By Lemma~\ref{lem:coset} applied
-at both radii and summed over $d^4g(d)$ translates,
-\[
- |r_d|\ll A(d)\left(d^3+d^2\sqrt Y/\mu_1+
-              dY/U_2+Y^{3/2}/U_3\right),\qquad
- A(d)=\prod_{\ell\mid d}(1+1/\ell),
-\]
-since $dg(d)\le A(d)$. For $d\le\sqrt Y$, the first three terms
-are $O(dY)$ by integrality. This separation lets us retain the
-third-minimum saving in the last term.
-
-\subsection{Weights and the main quadratic form}
-Let $\mathcal D$ be the squarefree integers at most $D$ coprime
-to $p$, and write $G=G_p(D)$. For real weights on $\mathcal D$
-with $\lambda_1=1$, put
-$y_r=\sum_{r\mid d,\,d\in\mathcal D}g(d)\lambda_d$.
-Then
-\[
- \sum_{a,b\in\mathcal D}\lambda_a\lambda_b g([a,b])
- =\sum_{r\in\mathcal D}\frac{y_r^2}{h_4(r)},\qquad
- 1=\sum_{r\in\mathcal D}\mu(r)y_r .
-\]
-Here $[a,b]$ denotes the least common multiple. The first identity
-follows by expanding $1/g((a,b))=\sum_{r\mid(a,b)}1/h_4(r)$,
-the second by inversion. Equality in Cauchy--Schwarz is attained
-for $y_r=\mu(r)h_4(r)/G$, giving quadratic form $1/G$.
-Inverting on multiples gives
-\[
- \lambda_d=\frac{\mu(d)}G\prod_{\ell\mid d}(1+h_4(\ell))
- \sum_{\substack{m\le D/d\\(m,dp)=1}}\mu^2(m)h_4(m).
-\]
-Indeed $h_4(d)/g(d)=\prod_{\ell\mid d}(1+h_4(\ell))$.
-Expanding the product pairs each $m$ uniquely with a divisor
-$t\mid d$ to give $tm\in\mathcal D$, so $|\lambda_d|\le1$.
-
-For a prime value in the annulus the square of
-$\sum_{d\in\mathcal D,d\mid Q}\lambda_d$ equals one. Sum this
-nonnegative majorant and use $[a,b]\le D^2\le\sqrt Y$.
-As $A([a,b])\le A(a)A(b)$ and
-\[
- \sum_{a\le D}A(a)\le\sum_{a\le D}\sum_{t\mid a}t^{-1}
- \le D\sum_{t\ge1}t^{-2},
-\]
-the sum of $|r_{[a,b]}|$ is $O(YD^4+Y^{3/2}D^2/U_3)$.
-We have proved
-\begin{equation}\label{eq:sieve}
- \#\{u\in L:Q(u)\in\cP(Y)\}
- \le\frac{3\pi^2Y^2}{2\covol(L)G_p(D)}
- +O\left(YD^4+\frac{Y^{3/2}D^2}{T_n}\right).
-\end{equation}
-
-\subsection{The denominator}
-First $h_4(\ell)\ge1/(\ell-1)=\sum_{a\ge1}\ell^{-a}$.
-Grouping by the radical, the product of distinct prime divisors,
-gives
-\begin{equation}\label{eq:weak}
- G_p(D)\ge\sum_{\substack{j\le D\\p\nmid j}}1/j
- \ge(1-p^{-1})\log D-O(1).
-\end{equation}
-For a sharper bound note that
-\[
- 1+h_4(\ell)=(1-\ell^{-1})^{-1}(1-\ell^{-2})^{-1}.
-\]
-In the double geometric series remove the term with both exponents
-zero. The remaining series is exactly $h_4(\ell)$. Thus the total
-weight $1/(jm^2)$ of all pairs with $\rad(jm)=d$ is $h_4(d)$
-for squarefree $d$. Restricting to $jm^2\le D$ gives
-\begin{align}
- G_p(D)&\ge
- \sum_{\substack{jm^2\le D\\p\nmid jm}}\frac1{jm^2}
- \ge\zeta(2)(1-p^{-1})(1-p^{-2})\log D-O(1).
- \label{eq:sharp}
-\end{align}
-Indeed the harmonic sum excluding multiples of $p$ up to $X\ge1$
-is $(1-p^{-1})\log X+O(1)$ uniformly, by subtraction and
-$(\log p)/p=O(1)$, also when $X<p$. Use $X=D/m^2$, sum with
-weight $m^{-2}$ and extend the leading sum to infinity. The costs
-are bounded by constant multiples of $\sum_{m\ge1}(1+\log m)/m^2$
-and $D^{-1/2}\log D$. No distribution result for primes in
-progressions enters this normalization.
-
-\section{Summing lifting levels}
-
-\subsection{Local multiplicity}
-For a prime $N\ne p$, the $e_N=N+1$ geometric cyclic subgroups
-extend uniquely over the strictly henselian ring $W_v$ by finite
-etaleness. The roots of $\Phi_N(y,X)$ with multiplicity are the
-$j(E/C)$ for these subgroups. The Gross--Zagier identity
-\cite[Proposition~2.3]{GZ}, as in \cite[Section~4.2]{Charles}
-and \cite[(5.2)]{DFW}, gives in uniformizer normalization
-\[
- \ord_{\varpi_v}(j(E/C)-z)=
- \frac12\sum_{n\ge0}\#\operatorname{Iso}_{R_{n+1}}(E/C,E').
-\]
-The isomorphisms preserve origins. Every homomorphism of degree
-$N$ at this level is an isogeny with finite etale kernel, by the
-fiber criterion for isogenies and invertibility of $N$. It
-factors uniquely through the corresponding quotient followed by
-one of the indicated isomorphisms. Consequently
-\begin{equation}\label{eq:half}
- I_v(N)=\frac{\log q_v}{2}\sum_{n\ge0}
-              \#\{u\in H_n:Q(u)=N\}.
-\end{equation}
-At residual $j=0,1728$ extra automorphisms change the count,
-leaving the coefficient $1/2$ unchanged. At any one level the
-count is at most $24e_N$, by rigidity and the special-fiber
-automorphism bound. For related local intersection theory see
-Gross and Keating \cite{GK}.
-
-\subsection{One deletion and the lower ranks}
-The spans defining $r_n$ are nested. If one has dimension one,
-take the first such line and write its intersection with $H_0$
-as $\Z\phi_0$. Every subsequent short vector is $m\phi_0$.
-For a prime-to-$p$ cyclic isogeny $|m|>1$ is impossible, as its
-kernel would contain the full $|m|$-torsion. In particular a
-prime degree $m^2Q(\phi_0)$ forces $m=\pm1$. Delete $Q(\phi_0)$
-if it belongs to $\cP(Y)$, even at earlier levels. A zero span
-requires no deletion.
-
-At $v\notin S_0$ and $r_n=2$, \eqref{eq:count} bounds the number
-of short vectors by $O(Y/P_n)$. As $H_n$ shrink, $P_n$ increases
-weakly. For $P$ a power of two the block
-$\mathcal I_P=\{n:P\le P_n<2P\}$ is finite by \eqref{eq:depth}.
-If nonempty its last index $n_2$ gives
-\[
- \sum_{n\in\mathcal I_P}\log q_v
- \le(n_2+1)\log q_v\ll_{E,E',F} P\log^2(2P).
-\]
-Since $P_n\le2Y$ for $r_n=2$, summing the block bounds gives
-$O_{E,E',F}(Y\log^3(2Y))$. In particular this covers every
-remaining level of an ordinary pair. For $r_n=3$ the count is
-$O(Y^{3/2}/T_n)$ and
-\[
- \sum_{r_n=3}\frac{\log q_v}{T_n}
- \le\sqrt8\,d_F\log p\sum_{s\ge1}p^{-s/2}\ll_F1.
-\]
-For $r_n=4$ apply \eqref{eq:sieve} level by level in
-\eqref{eq:half}. This proves \eqref{eq:local} and completes
-Theorem~\ref{thm:D} by \eqref{eq:sharp} and Lemma~\ref{lem:binary}.
-
-\subsection{Two cutoffs at a fixed good place}
-For each $v\in S_0$ we show that after removing $o(Y/\log Y)$
-degrees its total contribution is $o(Y^2)$. Take $Y>p_v$.
-For definiteness use indices
-\[
- a_v=\left\lceil\frac{4e_v\log\log Y}{\log p}\right\rceil,\qquad
- b_v=\left\lceil\frac{5e_v\log Y}{\log p}\right\rceil .
-\]
+For each $v\in S_0$ set $b_v=\lceil5e_v L/\log p_v\rceil$.
 Theorem~\ref{thm:C} implies $r_{b_v}\le2$ for large $Y$,
 since three short independent vectors would give
 $T_{b_v}\le(2Y)^{3/2}$ and $T_{b_v}\ge Y^{5/2}/\sqrt8$.
-Put $L_Y=H_{b_v}\cap\operatorname{span}_{\Q}
-\{u\in H_{b_v}:Q(u)\le2Y\}$. In dimension two its first minimum
-tends to infinity by the filtration argument. Lemma~\ref{lem:binary}
-allows us to discard all its prime degrees in the interval at
-cost $o(Y/\log Y)$. In smaller dimension at most one is lost.
-By nesting this disposes of all $n\ge b_v$.
+By \eqref{eq:count} the number of short vectors at this level is
+$o(Y)$ in dimension two since $\mu_1\to\infty$, and $O(\sqrt Y)$
+in lower dimension. Delete their degrees to cover all later levels.
+At earlier levels with $r_n=4$ the total count is
+$\ll Y^2\sum_{s\ge1}p^{-s/e_v}=O_v(Y^2)$ by Theorem~\ref{thm:C}.
+All smaller ranks cost $O_v(Y^{3/2}L)$ together. Since sampled
+degrees avoid $p$, \eqref{eq:half} gives total remaining intersection
+$O_v(Y^2)=o(Y^2L)$ at this fixed place.
 
-For $0\le n<a_v$ the bound $24e_N$ and the prime number theorem
-give a total $O_v(Y^2\log\log Y/\log Y)$. In the intermediate
-range $a_v\le n<b_v$ the full rank-four covolume, when applicable,
-is at least $(\log Y)^4/4$. Thus \eqref{eq:count} gives at most
-\[
- O_v\left(Y^2/\log^4Y+Y^{3/2}\right)
-\]
-short vectors per level, using $U_j\ge1$ when $r_n<4$ and
-$U_4\asymp\covol(H_n)$ otherwise. Full rank two gives $O(Y)$
-directly. There are $O_v(\log Y)$ levels, proving the claim.
-Both cutoffs are needed here because removing the final binary
-support tells us nothing about the earlier levels.
+\section{The height comparison at squarefree degrees}
 
-\section{The height comparison at prime degrees}
-
-Assume now that both curves are semistable everywhere and
-$y,z\notin\{0,1728\}$. We give a direct computation for primes
-of the height comparison in \cite[Proposition~5.4]{DFW}, cf.\
+We adapt the height comparison of \cite[Proposition~5.4]{DFW}, cf.\
 \cite[Corollary~2.2]{Charles}. Let $\Delta(\tau)=
 q\prod_{j\ge1}(1-q^j)^{24}$, $q=\exp(2\pi i\tau)$, and put
 $\|\Delta(\tau)\|=|\Delta(\tau)|(\im\tau)^6$.
 At each embedding $\sigma:F\hookrightarrow\C$ fix $\tau,\tau'$
 with $j(\tau)=\sigma(y)$ and $j(\tau')=\sigma(z)$. The list
-$\tau_i=N\tau,(\tau+b)/N$ for $0\le b<N$ (the first point
-taken once) gives the $e_N$ quotients. Define
+$\tau_i=(d\tau+b)/e$ for $de=N$, $0\le b<e$, gives all $e_N$
+quotients by Hermite normal form, since $N$ is squarefree. Define
 \[
  G_\sigma(N)=-\sum_i
  \log\left(|j(\tau_i)-\sigma(z)|\,\|\Delta(\tau_i)\|\right),
@@ -779,22 +710,18 @@ intersection by the contributions of poles. We bound both
 directly. Set $A=\max(0,-\ord_v y)$, $B_0=\max(0,-\ord_v z)$.
 Semistability implies $A+B_0>0$. For $A=0$ all Hecke roots are
 integral by monicity, so the valuation of the product of differences
-is $-e_N B_0$. For $A>0$ use Tate uniformization over an algebraic
-closure with parameter of valuation $A$. The subgroup of $N$th
-roots of unity gives parameter raised to $N$, and the other $N$
-subgroups give the $N$th roots of the parameter. Thus the pole
-orders of the quotient invariants are $NA$ once and $A/N$ with
-multiplicity $N$, by the leading term of the Tate expansion.
-For large prime $N$ neither equals $B_0$. The product valuation is
-\[
- -\max(NA,B_0)-N\max(A/N,B_0)=O_v(e_N).
-\]
-Projective intersection adds $e_N(A+B_0)$ to the valuation.
-To see this, homogenize each difference by integral primitive coordinates on
-the two projective lines, using that the sum of the root pole
-orders is $e_N A$. Thus the bad-place bound is $O_{E,E',F}(e_N)$
-in either convention. Summed over $\cP(Y)$ it is $O(Y^2/\log Y)$.
+is $-e_N B_0$. For $A>0$ use the Tate parameter of valuation $A$
+over an algebraic closure. Quotienting first by roots of unity of
+order $d$, then taking the $e$ possible $e$th roots of the resulting
+parameter, gives pole order $Ad/e$ with multiplicity $e$ for $de=N$.
+These exhaust the cyclic quotients by coprimality. Equality with
+$B_0$ can occur for at most one squarefree $N$ since $d/e$ is
+reduced. Otherwise the valuation of each difference is
+$-\max(Ad/e,B_0)$. Since $\sum_{de=N}eAd/e=Ae_N$, both the
+absolute signed valuation and the projective intersection (obtained
+by adding $e_N(A+B_0)$) are $O_v(e_N)$ for large $N$.
 
+First take $N$ prime, with representatives $N\tau,(\tau+b)/N$.
 The product of $|\Delta(\tau_i)|$ equals $|\Delta(\tau)|^{N+1}$.
 Indeed in the product over $b$, an index $j$ prime to $N$ gives
 $\prod_b(1-\exp(2\pi i j(\tau+b)/N))=1-q^j$, while $j=Nk$
@@ -805,22 +732,31 @@ $|q|^{N+1}$. The imaginary parts therefore give
  \prod_i\|\Delta(\tau_i)\|
  =N^{6(1-N)}\|\Delta(\tau)\|^{N+1}.
 \]
+For squarefree $N$, chains of quotients of successive prime degrees
+in any fixed order count each kernel once. Taking logarithms, each
+prime $\ell$ contributes its correction $6(1-\ell)\log\ell$ with
+multiplicity $e_N/(\ell+1)$ from the other steps. Thus with
+$D(N)=\sum_{\ell\mid N}(\ell-1)\log\ell/(\ell+1)$,
+\[
+ \sum_i\log\|\Delta(\tau_i)\|
+ =e_N\log\|\Delta(\tau)\|-6e_N D(N).
+\]
 Since $\Phi_N(y,z)\ne0$, the product formula gives
 \[
  \sum_{v\ {\rm finite}} J_v(N)=\sum_\sigma\log|\sigma(\Phi_N(y,z))|.
 \]
-Inserting the product just computed and removing
-the $O_{E,E',F}(e_N)$ bad-place sum yields
-\begin{align}
- \sum_{v\ {\rm good}} I_v(N)+G_\infty(N)
- &=6d_F(N-1)\log N+O_{E,E',F}(e_N)\notag\\
- &=6d_F e_N\log N+O_{E,E',F}(e_N).
- \label{eq:height}
-\end{align}
-In particular the coefficient is for the full set of embeddings.
+The term $6e_N D(N)$ occurs at each of the $d_F$ embeddings.
+After removing bad places we obtain
+\begin{equation}\label{eq:height}
+ \sum_{v\ {\rm good}}I_v(N)+G_\infty(N)
+ =6d_F\psi(N)D(N)+O_{E,E',F}(\psi(N)).
+\end{equation}
+Here $D(N)=\log N-O(\log\log N)$ by summing
+$2\log\ell/(\ell+1)$ up to $\log N$ by Mertens' theorem and
+bounding the rest by $2\log N/\log N$.
 
-\subsection{Archimedean exceptional primes}
-Fix one embedding. Call $N\in\cP(Y)$ exceptional if any quotient
+\subsection{Archimedean exceptional degrees}
+Fix one embedding. Call $N\in\mathcal A(Y)$ exceptional if any quotient
 has $|j(\tau_i)-j(\tau')|\le Y^{-12}$. Since $\sigma(z)$ is
 neither elliptic value, take a fixed local inverse near $\tau'$.
 By left translation by $\mathrm{SL}_2(\Z)$ we may choose an
@@ -846,7 +782,7 @@ $O(Y^{-23/2})$ and two factors of size $O(\sqrt Y)$.
 A nonzero integral wedge has norm
 at least one. The rational span thus has dimension at most two.
 
-A line accounts for at most one prime by homogeneity on its
+A line accounts for at most one squarefree degree by homogeneity on its
 primitive generator. In dimension two let $V_Y$ be the real span
 and choose independent $g_1,g_2$ with projections $x_i$ onto
 $\mathcal P_0$. Then
@@ -871,10 +807,10 @@ Otherwise the uniform comparison yields a fixed nonzero integral
 matrix on a subsequence. It belongs to $\mathcal P_0$ in the
 limit and has positive determinant, giving $g\tau=\tau'$ and
 hence a geometric isogeny. This contradiction proves escape of
-both minima in the determinant norm. Lemma~\ref{lem:binary} now
-bounds the exceptional primes by $o(Y/\log Y)$.
+both minima in the determinant norm. Thus \eqref{eq:count} with
+$R=\sqrt{2Y}$ bounds the exceptional degrees by $o(Y)$.
 
-Discard these primes at all embeddings. For any $\epsilon>0$
+Discard these degrees at all embeddings. For any $\epsilon>0$
 choose a small closed disk about $\sigma(z)$ with hyperbolic
 probability measure below $\epsilon/2$ and boundary of measure
 zero. Apply \cite[Corollary~1.8(1)]{COU} with elementary divisors
@@ -891,161 +827,125 @@ $12\log Y+O(1)$ in $G_\sigma$. Outside the disk the
 summand is bounded above, since at the cusp it equals
 $-6\log\im\tau_i+O(1)$ in standard representatives. Summing,
 then letting $\epsilon$ decrease to zero, gives for any subset
-$\mathcal T$ of the remaining primes
+$\mathcal T$ of the remaining degrees
 \begin{equation}\label{eq:arch}
- \sum_{N\in\mathcal T}G_\infty(N)\le o(Y^2).
+ \sum_{N\in\mathcal T}G_\infty(N)\le o(Y^2L).
 \end{equation}
 Only this one-sided estimate will be used.
 
-\section{Active places and the two exponents}
+\section{Proof of Theorem A}
 
-Define the full set before any deletion by
-\[
- \Omega=\{v\text{ common good},\ v\notin S_0:
-              I_v(N)>0\text{ for some }N\in\cP(Y)\},
- \qquad M=|\Omega|.
-\]
-Each place in it has geometrically isogenous reductions. For
-$p\nmid N$ this is \eqref{eq:half}. For $p=N$ the Kronecker
-congruence is
-\[
- \Phi_p(X,Z)\equiv (X^p-Z)(X-Z^p)\pmod p .
-\]
-Indeed on substituting $X=j(q)$ the first quotient has invariant
-$j(q^p)$ and the other $p$ have invariants
-$j(\zeta_p^b q^{1/p})$. Reduce the product in Laurent series
-modulo $1-\zeta_p$, so all the latter become equal and their
-product of linear factors becomes $Z^p-j(q)$. The first factor
-becomes $Z-j(q)^p$. Substitution is injective on polynomials in
-$X$ over $\F_p$ by the pole of $j(q)$. Thus one reduction is
-geometrically isomorphic to a Frobenius twist of the other.
-
-\subsection{Norm cutoff}
-The coefficient height bound of Breuer and Pazuki
-\cite[Theorem~1.1]{BP} gives $h(\Phi_N)\ll e_N\log(2N)$ for
-the logarithm of the largest absolute coefficient. Evaluating
-the at most $(e_N+1)^2$ monomials, using the ultrametric
-inequality at the finite places, gives
-\[
- h(\Phi_N(y,z))\le h(\Phi_N)+e_N(h(y)+h(z))+2\log(e_N+1).
-\]
-A positive valuation contributes at least $\log q_v/d_F$ to
-the height of the reciprocal. Therefore
-\begin{equation}\label{eq:norm}
- \log q_v\ll_{E,E',F}Y\log Y\qquad(v\in\Omega).
+After the fixed-place, archimedean and rank-one deletions write
+$\mathcal T$ for the remaining set. Suppose $M\le\eta Y$ with
+$0<\eta\le1$ sufficiently small. Since we lose at most $o(Y)+M$
+degrees, $|\mathcal T|\gg Y$ uniformly for such $\eta$. Summing
+\eqref{eq:height}, applying \eqref{eq:arch} and subtracting the
+fixed-place cost gives for some fixed $c>0$
+\begin{equation}\label{eq:mass}
+ \sum_{v\in\Omega}\sum_{N\in\mathcal T}I_v(N)
+ \ge 6d_F\sum_{N\in\mathcal T}\psi(N)D(N)-o(Y^2L)
+ \ge cY^2L .
 \end{equation}
-For $N=p$ one can also use $q_v\le p^{d_F}$ directly.
+By \eqref{eq:half} and Lemma~\ref{lem:ordinary} the left side
+is at most $R_4+R_3+R_2$, where $R_j$ counts maps of retained
+degrees over all active places and levels with $r_n=j$, weighted
+by $\log q_v$.
 
-\subsection{Lower bound on the retained mass}
-Suppose $M\le Y^c$ along an unbounded sequence with $0<c<1/2$.
-Remove from $\cP(Y)$ every $p_v$ in $\Omega$ and the at most one
-degree $N_v$ per active place from Theorem~\ref{thm:D}. Remove
-also the fixed good and archimedean exceptional sets. In total
-we lose at most $2M+o(Y/\log Y)=o(Y/\log Y)$ primes. Call the
-remaining set $\mathcal T$. Partial summation of
-$\sum_{p\le t}\log p=t+o(t)$ gives
+\subsection{Ranks four and three}
+Rank four requires supersingularity and $p^s/4\le(2Y)^2$ by
+Theorem~\ref{thm:C}. By \eqref{eq:count}, summing over $s$ and
+using $\sum_{v\mid p} f_v\le d_F$ and Theorem~\ref{thm:B} gives
 \[
- \sum_{N\in\cP(Y)} e_N\log N=(3/2+o(1))Y^2 .
+ R_4\ll Y^2\sum_{\substack{p\le16Y^2\\p\in\Sigma}}
+ \frac{\log p}{p-1}\ll Y^2L^{1-\kappa}=o(Y^2L).
 \]
-Each deleted main summand costs $O(Y\log Y)$, while the sum of
-$e_N$ is $O(Y^2/\log Y)$. Sum \eqref{eq:height} only on
-$\mathcal T$, use \eqref{eq:arch} and the two fixed-place cutoffs,
-and recall that all other good places outside $\Omega$ contribute
-zero. We obtain
-\begin{equation}\label{eq:nine}
- \sum_{v\in\Omega}\sum_{N\in\mathcal T} I_v(N)
- \ge(9-o(1))d_FY^2.
-\end{equation}
+Likewise $T_n\ge p^{s/2}/\sqrt8$ in short rank three, giving
+\[
+ R_3\ll Y^{3/2}\sum_{v\in\Omega}\frac{\log q_v}{\sqrt{p_v}-1}
+ \ll_F Y^{3/2}\sqrt{M\log(3M)}=o(Y^2L).
+\]
+Indeed $\log p/\sqrt p$ eventually decreases. Compare with the
+first $M$ primes, using $p_j\asymp j\log(2j)$ and summing
+$j^{-1/2}\sqrt{\log(2j)}$.
 
-\subsection{Prime weights and sieve errors}
-Let $\mathcal R=\{p_v:v\in\Omega\}$. Since
-$\sum_{v\mid p}f_v\le d_F$,
-\begin{equation}\label{eq:active}
- \sum_{v\in\Omega}\frac{\log q_v}{p_v}
- \le d_F\sum_{p\in\mathcal R}\frac{\log p}{p}
- \le d_F\bigl(\log(M+2)+O(\log\log(M+3))\bigr).
-\end{equation}
-Indeed $\log t/t$ decreases for $t\ge3$ and $\mathcal R$ contains
-at most $M$ primes, all at least five. Compare with the first
-$M+1$ primes, use the prime number theorem to bound the last by
-$O((M+2)\log(M+3))$, and use Mertens' estimate
-$\sum_{p\le X}(\log p)/p=\log X+O(1)$. The coefficient of
-$\log Y$ is at most $(c+o(1))d_F$. Adding an $O(p^{-2})$
-term to $1/p$ costs only $O(d_F)$ after weighting.
-Similarly
-\begin{equation}\label{eq:root}
- \sum_{v\in\Omega}\log q_v\sum_{s\ge1}p_v^{-s/2}
- \ll d_F\sqrt M\log(3M)
-\end{equation}
-for $M\ge1$, as we may assume by \eqref{eq:nine}. Indeed
-$\log p/(\sqrt p-1)\ll(\log p)/\sqrt p$, and the latter
-decreases beyond $e^2$. Compare with the first $M$ integers
-beyond that point and sum $j^{-1/2}$.
+\subsection{Rank two and the crystalline filtration}
+At each place reaching rank two let $a$ be its first such level.
+Throughout this interval the rational short span $V$ is fixed by
+nesting. Put $\Lambda_n=H_n\cap V$ and let $t$ be the last level
+with $\Lambda_t=\Lambda_a$. This plateau ends since $\bigcap H_n=0$,
+and the short span stays two-dimensional through $t$. Take
+$u\in\Lambda_t\setminus\Lambda_{t+1}$. The crystalline criterion
+gives $v_p(C(u))=t+1$. Thus $u$ has order exactly $p^k$ modulo
+$\Lambda_{t+k}$ by linearity. Comparing covolumes in $V$ gives
+\[
+ P_{t+k}\gg [\Lambda_a:\Lambda_{t+k}]P_a\ge p^kP_a
+\]
+while the short rank remains two. By \eqref{eq:count} the tail
+costs $\ll Y(\log q_v)/((p-1)P_a)\ll_F Y$ per place.
+The plateau contribution satisfies
+\[
+ R_{2,v}^{\rm plat}\ll \frac{Y}{P_a}(t+1)\log q_v\ll Y\log^2(2P_a)
+\]
+by Theorem~\ref{thm:C}, since $P_t=P_a\le2Y$.
 
-If $r_n=4$, then $p^s/4\le\mu_1\mu_2\mu_3\mu_4\le4Y^2$,
-so $\log q_v\sum_{r_n=4}1\ll d_F\log Y$. Moreover
+Let $A=A_v=\mu_1(a)^2\le P_a$. For $p\mid A$ and $p\le Y/L^2$
+the preceding bound summed over places is $O_{E,E',F}(Y^2)$ even counting
+all integers up to the cutoff.
+For $Y/L^2<p\le2Y$ there are $O(Y/p)$ short maps per level.
+If any retained degree occurs on the plateau it occurs at every
+level there by equality of the lattices. We need the converse lifting implication.
+Indeed, if $p\mid N$, its $p$-kernel
+is either connected or etale on the special fiber. In the connected
+case the kernel over $R_{t+1}$ equals the connected part of $E[p]$
+by equal ranks. In the etale case the dual $p$-isogeny has connected
+kernel. Factoring off the prime-to-$p$ kernel of the dual, which
+lifts uniquely to $D$, gives exactly one of the two quotient
+relations modulo $p^{t+1}$. Thus $I_v(N)\ge(t+1)\log q_v$ by
+the factorization. For $p\nmid N$ the same follows from
+\eqref{eq:half} using both signs and all earlier levels.
+Consequently \eqref{eq:budget} bounds the weighted depth by $O(YL)$.
+The corresponding contribution satisfies
 \[
- \sum_{r_n=4}\frac1{\covol(H_n)}\le4\sum_{s\ge1}p^{-s}
- =\frac4{p-1}.
+ R_{2}^{\rm large}\ll Y^2L\sum_{Y/L^2<p\le2Y}1/p
+ \ll Y^2\log L=o(Y^2L)
 \]
-For $D=Y^\delta$ with $0<\delta<1/4$, summing
-\eqref{eq:local} and using nonnegativity bounds its main term by
-\begin{equation}\label{eq:main}
- 3\pi^2Y^2\sum_{v\in\Omega}
- \frac{\log q_v}{(p_v-1)G_{p_v}(D)} .
-\end{equation}
-The lower ranks cost $O_{E,E',F}(M(Y\log^3 Y+Y^{3/2}))=o(Y^2)$.
+by partial summation with $\pi(u)\ll u/\log u$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:A} in the semistable case]
-Use \eqref{eq:weak}. The leading denominator factor is bounded
-away from zero, so inversion costs a uniform relative
-$O(1/\log D)$. Since
-$((p-1)(1-p^{-1}))^{-1}=1/p+O(p^{-2})$,
-\eqref{eq:active} bounds \eqref{eq:main} by
-\[
- (3\pi^2 c/\delta+o(1))d_FY^2.
-\]
-Using only $T_n\ge1$ the remaining sieve error is
-$O_F(M\log Y\,(YD^4+Y^{3/2}D^2))$.
-Take $c=1/20$, $\delta=1/5$. The coefficient is $3\pi^2/4<9$,
-and the exponents are $1+4\delta+c=37/20$ and
-$3/2+2\delta+c=39/20$. Both are below two, contradicting
-\eqref{eq:nine}. Hence $M>Y^{1/20}$ for all large $Y$.
-The conversion to $x$ is given below.
-\end{proof}
+Suppose $p\nmid A$. A shortest map at level $t$ has cyclic kernel.
+Otherwise it kills full $\ell$-torsion for some $\ell\mid A$ by
+etaleness and the elementary divisors, hence factors through
+$[\ell]$ over the truncation. The resulting shorter map contradicts
+minimality. The kernel lifts uniquely to $W_v$, so its quotient
+invariant equals $z$ modulo $p^{t+1}$. This includes $A=1$.
+Hence $(t+1)\log q_v\le I_v(A)$ even for nonsquarefree $A$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:B} in the semistable case]
-By \eqref{eq:sharp} we gain the factor $1/\zeta(2)$ since the
-additional $(1-p^{-2})^{-1}$ still leaves the prime weight
-$1/p+O(p^{-2})$. Thus \eqref{eq:main} is at most
+Fix $B>1$. Where $w(A)\le B$, \eqref{eq:budget} and $P_a\ge A$
+give a total plateau cost $\ll BMYL$. For $w(A)>B$ sum first
+over places with the same $A$. The single nonzero value
+$\Phi_A(y,z)$ gives
 \[
- \left(\frac{3\pi^2}{\zeta(2)}\frac c\delta+o(1)\right)d_FY^2
- = (18c/\delta+o(1))d_FY^2 .
+ \sum_{\substack{v:A_v=A\\p_v\nmid A}}(t_v+1)\log q_v
+ \le d_F h(\Phi_A(y,z))\ll\psi(A)\log(2A).
 \]
-Use $1/T_n\le\sqrt8\,p^{-s/2}$ in the error and apply
-\eqref{eq:root}. The sieve error is now
+Multiplying by $O(Y/A)$ and using \eqref{eq:moment} bounds this
+exceptional cost as follows
 \[
- O_F\left(YD^4M\log Y+Y^{3/2}D^2\sqrt M\log(3M)\right).
+ R_{2}^{\rm exc}\ll YL\sum_{\substack{A\le2Y\\w(A)>B}}w(A)
+ \le \frac{YL}{B}\sum_{A\le2Y}w(A)^2\ll B^{-1}Y^2L.
 \]
-For $c=1/10$, $\delta=5/24$ we have $2\delta=5/12<1/2$ and
-\[
- \frac{18c}{\delta}=\frac{216}{25}=8.64<9,\quad
- 1+4\delta+c=\frac{29}{15}<2,\quad
- \frac32+2\delta+\frac c2=\frac{59}{30}<2.
-\]
-The larger lower-rank power is $3/2+c=8/5$. Again
-\eqref{eq:nine} is impossible, giving $M>Y^{1/10}$.
-\end{proof}
+Including the $O(MY)$ tails proves
+$R_2\ll BMYL+B^{-1}Y^2L+o(Y^2L)$ with constants independent
+of $B,\eta$. First choose $B$ large, then $\eta$ small. Together
+with the higher ranks this contradicts \eqref{eq:mass} for all
+large $Y$. Thus $M\gg Y$.
 
 \subsection{Choice of scale and descent}
-For either exponent take $Y=\log x/(C_0\log\log x)$ with $C_0$
+Take $Y=\log x/(C_0\log\log x)$ with $C_0$
 greater than twice the implied constant in \eqref{eq:norm}.
 Then $\log Y\sim\log\log x$ and all active places have norm at
-most $x$. This proves both assertions under the extra assumptions.
+most $x$. This proves the assertion under the extra assumptions.
 
-If the curves are geometrically isogenous, specialize an isogeny
-over a finite extension at common good places and use the prime
-ideal theorem. Otherwise, if necessary, replace each elliptic
+If necessary, replace each elliptic
 $j$-value $0$ or $1728$ by an isogenous curve of nonmaximal CM
 order. Such a curve is obtained by a finite-index sublattice
 corresponding to an order of conductor greater than one. The
@@ -1063,30 +963,22 @@ places. Thus
 \[
  |\cS_{E,E',F}(x)|\ge [L:F]^{-1}|\cS_{E_y,E_z,L}(x)|-O(1).
 \]
-This proves Theorems~\ref{thm:A} and~\ref{thm:B} in general.
+This proves Theorem~\ref{thm:A}.
 
-\subsection{Finite checks}
-For comparison, sum the nonnegative sieve majorant over the
-whole ball $Q\le2Y$, still targeting primes in $(Y,2Y]$.
-The volume becomes $2\pi^2Y^2$. For $p\ge5$ and large $D$,
-\eqref{eq:weak} gives $G_p(D)\ge(\log D)/3$. Using
-$1/(p-1)\le5/(4p)$ in the resulting analogue of \eqref{eq:main}
-bounds the leading coefficient by $4\pi^2\cdot3\cdot(5/4)c/\delta$.
-At $\delta=1/16$ this is $240\pi^2c$. Since $A(d)\le d$ and
-$d\le\sqrt Y$, the ball remainder is $O(dY^{3/2})$. Summing
-over at most $D^2$ pairs with $[a,b]\le D^2$ gives
-$O_F(MY^{7/4}\log Y)$ after weighting the levels. Thus even
-these estimates suffice for $c=1/1000$.
-
-The supplementary file \path{scripts/verify_certificates.py}
-checks finite instances of the local formulas, the Selberg
-quadratic form and the three parameter choices. The asymptotic
-arguments above are independent of these computations.
+The supplementary file \path{scripts/verify_certificates.py} tests
+finite instances of the local identities and counting estimates.
+The proof is independent of these computations.
 
 \begin{thebibliography}{99}
+\bibitem{ALWX} E. Assing, Y. Li, T. Wang and J. Xia,
+Isogenies of CM elliptic curves (2025),
+\href{https://arxiv.org/abs/2503.05685}{arXiv:2503.05685}.
 \bibitem{BHK} Y. Bilu, P. Habegger and L. K\"uhne,
 No singular modulus is a unit,
 \emph{Int. Math. Res. Not. IMRN} (2020), no.~24, 10005--10041.
+\bibitem{BG} J. Borger and L. Gurney,
+\href{https://maths-people.anu.edu.au/~borger/preprints/03/canlifts.pdf}
+{Canonical lifts of families of elliptic curves}.
 \bibitem{BP} F. Breuer and F. Pazuki,
 Explicit bounds on the coefficients of modular polynomials for
 the elliptic $j$-invariant, \emph{Proc. Amer. Math. Soc. Ser. B}
@@ -1097,11 +989,12 @@ Exceptional isogenies between reductions of pairs of elliptic curves,
 \bibitem{COU} L. Clozel, H. Oh and E. Ullmo,
 Hecke operators and equidistribution of Hecke points,
 \emph{Invent. Math.} \textbf{144} (2001), 327--351.
-\bibitem{Cox} D. A. Cox, \emph{Primes of the Form $x^2+ny^2$},
-second edition, Wiley, 2013.
 \bibitem{DFW} C. David, J. Y. Fu and T. Wang,
 Lower bound for primes of isogenous reduction of elliptic curves,
 preprint (2026), \href{https://arxiv.org/abs/2612.09208}{arXiv:2612.09208}.
+\bibitem{Deuring} M. Deuring, Die Typen der Multiplikatorenringe
+elliptischer Funktionenk\"orper, \emph{Abh. Math. Sem. Hansischen
+Univ.} \textbf{14} (1941), 197--272.
 \bibitem{Elk87} N. D. Elkies,
 The existence of infinitely many supersingular primes for every
 elliptic curve over $\Q$, \emph{Invent. Math.} \textbf{89} (1987), 561--567.
@@ -1122,18 +1015,24 @@ Presses de l'Universit\'e de Montr\'eal, 1974.
 \bibitem{Katz} N. M. Katz, Serre--Tate local moduli,
 in \emph{Surfaces alg\'ebriques}, Lecture Notes in Math.
 \textbf{868}, Springer, 1981, 138--202.
+\bibitem{Lombardo} D. Lombardo, An explicit open image theorem for
+products of elliptic curves, preprint (2015),
+\href{https://arxiv.org/abs/1501.04600}{arXiv:1501.04600}.
 \bibitem{Messing} W. Messing, \emph{The Crystals Associated to
 Barsotti--Tate Groups, with Applications to Abelian Schemes},
 Lecture Notes in Math. \textbf{264}, Springer, 1972.
+\bibitem{Serre72} J.-P. Serre, Propri\'et\'es galoisiennes des points
+d'ordre fini des courbes elliptiques, \emph{Invent. Math.}
+\textbf{15} (1972), 259--331.
+\bibitem{Serre81} J.-P. Serre, Quelques applications du th\'eor\`eme
+de densit\'e de Chebotarev, \emph{Publ. Math. IHES} \textbf{54}
+(1981), 123--201.
 \bibitem{ST} J.-P. Serre and J. Tate, Good reduction of abelian
 varieties, \emph{Ann. of Math.} (2) \textbf{88} (1968), 492--517.
-\bibitem{Siegel} C. L. Siegel, \"Uber die Classenzahl quadratischer
-Zahlk\"orper, \emph{Acta Arith.} \textbf{1} (1935), 83--86.
+\bibitem{TZ} J. Thorner and A. Zaman, A unified and improved
+Chebotarev density theorem, preprint (2018),
+\href{https://arxiv.org/abs/1803.02823}{arXiv:1803.02823}.
 \bibitem{Voight} J. Voight, \emph{Quaternion Algebras},
 Graduate Texts in Math. \textbf{288}, Springer, 2021.
-\bibitem{Zaman} A. Zaman, Primes represented by positive definite
-binary quadratic forms, \emph{Q. J. Math.} \textbf{69} (2018),
-1353--1386,
-\href{https://arxiv.org/abs/1710.08914}{arXiv:1710.08914}.
 \end{thebibliography}
 \end{document}
