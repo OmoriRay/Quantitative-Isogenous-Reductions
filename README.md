@@ -6,6 +6,8 @@ Paper 22 by omoriray. Preprint v2.0.0, 2026-12-29. [MIT license](LICENSE).
 
 Each edition has 14 pages.
 
+> **Research preview.** [Conditional research note](research/artin-sparsity.md) and [finite checks](scripts/check_artin.py). Independent review of the final text is pending. The released paper and DOI are unchanged.
+
 ## Results
 
 Let E and E' be elliptic curves over a number field F. Write S(x) for
