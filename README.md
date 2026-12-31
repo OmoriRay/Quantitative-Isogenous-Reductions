@@ -6,7 +6,8 @@ Paper 22 by omoriray. Preprint v2.1.0, 2026-12-31. [MIT license](LICENSE).
 
 Each edition has 20 pages.
 
-> **Review status.** Independent review of the integrated version is pending.
+> **Review status.** Cross-account AI review of v2.1.0 at 95e8153 found
+> no P0 or P1 issues. The preprint has not undergone formal peer review.
 > The [research note](research/artin-sparsity.md) records the argument
 > behind Section 8 and additional discussion of Theorem A.
 
@@ -76,7 +77,7 @@ Expected summaries
 PASS 21801 checks including 20 rejected mutations
 PASS 3984 elements, 127872 pairs
 PASS transport models, S3 induction, S4 characters, prime powers, exponents
-PASS 14 mutations rejected by the intended checks
+PASS 16 mutations rejected by the intended checks
 ```
 
 The nine test groups cover Gram divisibility, CM roots, Hensel lifts,

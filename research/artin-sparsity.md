@@ -614,9 +614,11 @@ checks each determinant coset separately and tests the flip formula
 using the character table of $H\simeq S_4$ at $\ell=3$. It also
 checks abstract residue orbits, nonsquare degrees, pair induction,
 prime-power traces of signed permutations and exact exponent balances.
-An independent adapted basis at $\ell=5$ gives ratio two, distinguishing
-it from its inverse. The script checks exact orbit sizes and requires a
-scalar square at trace zero for every admissible sampled pair $(p,D)$.
-Fourteen deliberately altered formulas or assumptions must each fail
+For every sampled arrow and line, the script independently compares the
+ratio with the diagonal ratio in adapted bases at both endpoints.
+It checks exact orbit sizes and, for each admissible sampled pair $(p,D)$,
+counts all traces visited in the Hasse interval and requires a scalar
+square exactly at trace zero.
+Sixteen deliberately altered formulas or assumptions must each fail
 their designated check. These are finite consistency tests. They do
 not verify the geometric or analytic theorems or their hypotheses.

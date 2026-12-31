@@ -40,7 +40,15 @@ def action(g, line, q, mutation=""):
     ratio = scale**2 * pow(det(g), -1, q) % q
     if mutation == "inverse ratio":
         ratio = pow(ratio, -1, q)
+    if mutation == "power ratio":
+        ratio = pow(ratio, 17, q)
     return normalize(image, q), ratio
+
+
+def adapted_basis(line):
+    # First column spans the line, second column gives determinant one.
+    x, y = line
+    return (1, 0, y, 1) if x else (0, -1, 1, 0)
 
 
 def check_basis(mutation=""):
@@ -72,12 +80,19 @@ def check_group(q, mutation=""):
     lines = [(1, t) for t in range(q)] + [(0, 1)]
     size, h = len(group), len(lines)
     check(size == q * (q * q - 1), "projective order")
-    arrows = {g: {x: action(g, x, q) for x in lines} for g in group}
+    arrows = {g: {x: action(g, x, q, mutation) for x in lines} for g in group}
     signs = {g: 1 if pow(det(g), (q - 1) // 2, q) == 1 else -1 for g in group}
     check(Counter(signs.values()) == {1: size // 2, -1: size // 2}, "PSL index")
     fixed_sum = Counter()
     types = {}
     for g in group:
+        for x, (y, ratio) in arrows[g].items():
+            # Read both multipliers directly from P_y^{-1} g P_x.
+            a, b, c, d = adapted_basis(y)
+            inverse = (d, -b, -c, a)
+            u, _, lower, v = multiply(inverse, multiply(g, adapted_basis(x)))
+            check(lower % q == 0 and ratio == u * pow(v, -1, q) % q,
+                  "arrow basis ratio")
         trace = (g[0] + g[3]) % q
         disc = (trace**2 - 4 * det(g)) % q
         scalar = g == IDENTITY
@@ -166,15 +181,20 @@ def check_transport(mutation=""):
         n = p * degree
         check(isqrt(n)**2 != n, "nonsquare degree")
         scalar_traces = []
-        for trace in range(-isqrt(4 * n), isqrt(4 * n) + 1):
+        bound = isqrt(4 * n)
+        visited = 0
+        traces = (0,) if mutation == "only zero trace" else range(-bound, bound + 1)
+        for trace in traces:
             if mutation == "vacuous trace" and trace == 0:
                 continue
+            visited += 1
             companion = (0, -n, 1, trace)
             a, b, c, d = multiply(companion, companion)
             if a == d and b == c == 0:
                 check(trace == 0 and a == -n, "scalar square")
                 scalar_traces.append(trace)
         check(scalar_traces == [0], "scalar-square coverage")
+        check(visited == 2 * bound + 1, "trace count")
 
 
 def check_induction(mutation=""):
@@ -250,8 +270,10 @@ def main():
     print("PASS transport models, S3 induction, S4 characters, prime powers, exponents")
     mutations = [
         (check_basis, "inverse ratio", "adapted basis ratio"),
+        (lambda name: check_group(7, name), "power ratio", "arrow basis ratio"),
         (check_transport, "collapsed classes", "class cardinality"),
         (check_transport, "vacuous trace", "scalar-square coverage"),
+        (check_transport, "only zero trace", "trace count"),
         (check_transport, "fix field", "field orbit"),
         (check_transport, "allow square degree", "nonsquare degree"),
         (check_induction, "divide by group", "pair induction"),

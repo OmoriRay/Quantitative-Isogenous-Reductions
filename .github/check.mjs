@@ -52,7 +52,7 @@ for (const key of values(/\\(?:eqref|ref)\*?\s*\{([^}]+)\}/g)) assert.ok(labels.
 const cited = values(/\\cite\s*(?:\[[^\]]*\]\s*)?\{([^}]+)\}/g).flatMap(s => s.split(/\s*,\s*/));
 assert.deepEqual(new Set(cited), new Set(bib));
 for (const key of ['Charles','DFW','COU','GZ','Messing','ALWX','BG','Serre72','Serre81','Lombardo','TZ','BP','Deuring','BHK','Voight',
-                   'Elk91','Adams','Bellaiche','Hui','Wang','Zywina']) {
+                   'Elk91','Adams','Bellaiche','Hui','Sahu','Wang','Zywina']) {
   assert.ok(bib.includes(key), key);
 }
 assert.match(main, /\\renewcommand\s*\{\\thetheorem\}\s*\{\\Alph\{theorem\}\}/);
@@ -107,7 +107,7 @@ const artin = run(python, ['-B', '-X', 'utf8', 'scripts/check_artin.py'], 'paper
 const expected = [
   'PASS 3984 elements, 127872 pairs',
   'PASS transport models, S3 induction, S4 characters, prime powers, exponents',
-  'PASS 14 mutations rejected by the intended checks',
+  'PASS 16 mutations rejected by the intended checks',
 ];
 assert.deepEqual(artin.trimEnd().split('\n'), expected);
 for (const line of expected) assert.ok(readme.includes(line), line);
