@@ -24,7 +24,7 @@
 \hypersetup{pdftitle={\papertitle},pdfauthor={omoriray}}
 \title[Quantitative bounds for isogenous reductions]{\papertitle}
 \author{omoriray}
-\date{December 29, 2026 (v2.0.0)}
+\date{December 31, 2026 (v2.1.0)}
 \subjclass[2020]{Primary 11G05; Secondary 11G15, 11R45, 14G40}
 \keywords{Isogenous reductions, elliptic curves, lifting homomorphisms,
 complex multiplication, supersingular primes}
@@ -34,12 +34,12 @@ complex multiplication, supersingular primes}
 We prove an unconditional lower bound of order $\log x/\log\log x$
 for the number of common good places of norm at most $x$ where two
 elliptic curves over a number field become geometrically isogenous.
-A bound for the number of rational primes supporting supersingular reduction in
-any residue degree permits sampling a positive proportion of squarefree
-Hecke degrees. At ordinary places dividing the degree we separate the
-two Frobenius branches. Simultaneous CM approximation bounds the depth
-of two independent lifts. We sum levels of constant short lattice by
-grouping places with the same shortest degree.
+Supersingular sparsity permits sampling a positive proportion of squarefree
+Hecke degrees. We separate the ordinary Frobenius branches, bound lifting
+depth by simultaneous CM approximation and group places by shortest degree.
+For a non-CM curve, under Dedekind GRH, the number of rational primes up to
+$T$ supporting good supersingular reduction in any residue degree is
+$O(T^{3/4}/\sqrt{\log T})$.
 \end{abstract}
 \maketitle
 
@@ -969,10 +969,450 @@ The supplementary file \path{scripts/verify_certificates.py} tests
 finite instances of the local identities and counting estimates.
 The proof is independent of these computations.
 
+\section{A conditional supplement to Theorem B}\label{sec:supplement}
+
+We return to the single non-CM curve $E/F$ of Theorem~\ref{thm:B}.
+Nothing in this section is used in the proof of Theorem~\ref{thm:A}.
+Write $P(T)=\pi_E^{\mathrm{ss}}(T)$. For a supersingular witness
+$v\mid p$ choose a prime of $\overline\Q$ over $v$ and an arithmetic
+Frobenius $\sigma$ at that prime. Outside a fixed finite set, we will
+show that $\sigma$ either fixes the geometric isogeny class of $E$
+or interchanges it with another. Let $P_1(T),P_2(T)$ count rational
+primes $p\le T$ outside that set admitting the respective types of
+witness, allowing all choices above $p$. Each count charges a prime once, even if
+there are several witnesses. The two sets may overlap.
+
+\smallskip
+\noindent\textbf{Conditional bounds.}
+Assume GRH for Dedekind zeta functions of all number fields.
+For $T\ge3$ we have
+\begin{equation}\label{eq:dedekind}
+ P_1(T)\ll\frac{T^{3/4}}{\sqrt{\log T}},\qquad
+ P_2(T)\ll\frac{T^{2/3}}{(\log T)^{1/3}},\qquad
+ P(T)\ll\frac{T^{3/4}}{\sqrt{\log T}}.
+\end{equation}
+With Artin holomorphy one obtains the stronger swap bound
+\begin{equation}\label{eq:artin}
+ P_2(T)\ll T^{5/8}(\log T)^{-1/4}.
+\end{equation}
+In fact the Artin argument for \eqref{eq:artin} and the same fixed
+and total bounds needs only GRH for the zeta functions of the kernel
+fields $L_\ell$ below and holomorphy of all their nontrivial
+irreducible Artin functions over $\Q$. Factorization of the zeta
+function then gives the zero condition for each factor in the open
+critical strip. We call these the Artin hypotheses. Constants may
+depend on $E,F$, while the exponents are independent of $m$.
+
+For $E/\Q$, Elkies \cite[Theorem~B]{Elk91} states an unconditional
+$O_E(T^{3/4})$ bound and defers analytic details. Zywina
+\cite[Theorem~1.2 and \S4]{Zywina} obtains the order in
+\eqref{eq:dedekind} for trace zero under GRH over $\Q$, where for
+$p>3$ trace zero is equivalent to supersingularity. We apply the
+splitting argument to a transported endomorphism and treat swaps
+separately. Hui \cite[Theorem~1.2]{Hui} studies supersingular
+places ordered by norm for abelian varieties and K3 surfaces.
+For non-CM elliptic curves the monodromy dimension is four and
+the rank is two, giving a GRH exponent $7/8+\varepsilon$ there.
+Wang \cite{Wang} gives norm bounds for absolutely simple abelian
+surfaces in several endomorphism cases. Here a single supersingular
+factor suffices, even when other factors of the restriction of
+scalars are ordinary. Its norm can be as large as $T^{f_v}$ and
+the reciprocal weight needed for sampling is $1/p$. The norm count
+of \cite{DFW} concerns the lower bound problem of Theorem~\ref{thm:A}.
+
+\subsection{Two steps of transport}\label{sec:transport}
+Use the representatives and homomorphism in the proof of
+Theorem~\ref{thm:B}, with $E_1=E$, choosing identities on the
+representatives and isomorphisms whenever the invariants agree.
+Include all maps and conjugates in $K$. For all sufficiently large
+auxiliary primes $\ell$ put
+\[
+ H=\mathrm{PGL}_2(\F_\ell),\quad H^+=\mathrm{PSL}_2(\F_\ell),\quad
+ N=(H^+)^m\subset G=G_\ell\subset H^m\rtimes S_m .
+\]
+Write $L_\ell$ for the kernel field, $n=|G|\asymp\ell^{3m}$.
+In a coset of $N$ the permutation and determinant square classes
+are fixed and may be correlated. The arrows are independently uniform
+in their respective $H^+$-cosets there. Fixing all but one arrow on
+a cycle leaves the product uniform in a coset by normality. Since
+$|H|=\ell(\ell^2-1)=2|H^+|$, any nonnegative test of this product
+has mean at most twice its mean on $H$.
+
+Let $S_*$ contain $2,3$, primes ramified in $K$, primes of bad
+reduction of the conjugates and divisors of the chosen degrees.
+Enlarge it so all maps extend over the good models and the distinct
+conjugates of $j=j(E)$ remain integral, distinct and different from
+$0,1728$ on reduction. This costs finitely many primes by non-CM
+and the nonzero differences in $K$. The field $L_\ell$ ramifies
+only over $S_*\cup\{\ell\}$ by the construction in Theorem~\ref{thm:B}.
+In discussing a witness assume $p\notin S_*\cup\{\ell\}$. Inertia
+acts trivially on $K$, so the permutation for a chosen prime is
+independent of the Frobenius lift.
+
+Let $A$ be the geometric special fiber of $E$. For supersingular $A$,
+$[p]$ is purely inseparable of degree $p^2$, since its separable
+degree is the number of geometric points of $A[p]$, namely one.
+Thus
+\[
+ [p]=\iota\circ F_{A^{(p)}}\circ F_A,\qquad
+ \iota:A^{(p^2)}\xrightarrow{\sim} A ,
+\]
+where $F_A$ denotes relative Frobenius. Indeed a purely inseparable
+map of smooth curves of degree $p^2$ over a perfect field factors
+through the second relative Frobenius with residual degree one, as
+seen on function fields. In particular $\bar j^{p^2}=\bar j$.
+Reduction of $\sigma^2 j$ is $\bar j^{p^2}$, so exclusion of
+collisions gives $\sigma^2j=j$ in characteristic zero. This only
+fixes $\Q(j)$ pointwise. The residue degree of $F$ can
+exceed two.
+
+The class of $E$ therefore has cycle length one or two. Compose the
+chosen isogeny for the second arrow with the $\sigma$-conjugate of
+the first, obtaining ${}^{\sigma^2}E\to E$. Since the source has
+invariant $j$, choose the chosen isomorphism $h$ to $E$. The composite
+equals $[c]h$ for some nonzero integer $c$, by
+$\operatorname{End}_{\overline{\Q}}E=\Z$. Its degree
+is a product of chosen degrees, so $\ell\nmid c$. On reduction
+$\bar h=\pm\iota$, because $p>3$ and the reduced invariant avoids
+$0,1728$, giving precisely the two origin-preserving automorphisms.
+On prime-to-$p$ torsion the action of $\sigma$ specializes to
+relative Frobenius into the conjugate fiber, by the residue action on
+coordinates. Functoriality of relative Frobenius moves the first isogeny
+past the second Frobenius with a $p$-twist. Thus the two-step map on
+the special fiber is $[\pm cp]$, and its projective torsion action
+is trivial. In arrow notation we obtain the necessary conditions
+\[
+ B^2=1\quad\text{on a fixed class},\qquad
+ ab=1\quad\text{on a swapped pair}
+\]
+(with $a,b$ the two projective arrows). A swap requires even $f_v$
+since $\sigma^{f_v}$ fixes $F$.
+A fixed isogeny class need not fix its particular invariant in one step.
+
+For a fixed class with chosen isogeny $\phi$, the one-step
+endomorphism $U=\bar\phi F_A$ has
+degree $Dp$, where $D=\deg\phi$ belongs to a fixed finite list.
+Here the preceding argument in the endomorphism ring gives
+$U^2=[\pm Dp]$, since $|c|=D$. The integer $Dp$ is nonsquare
+as $p\nmid D$. Hence $U$ cannot be rational scalar, whose degree
+would be a rational square. Subtracting the scalar-square identity
+from $U^2-[\operatorname{tr}U]U+[Dp]=0$ in the rational endomorphism
+algebra forces $\operatorname{tr}U=0$, then $U^2=[-Dp]$.
+In particular the torsion characteristic polynomial is $x^2+Dp$.
+This reasoning precedes reduction of the polynomial modulo $\ell$.
+A scalar square alone in a finite matrix group would allow scalars.
+
+\subsection{A smoothed character estimate}
+
+Write $g_p$ for the image of rational arithmetic Frobenius.
+For a class function $u$ on $G$ put
+$\bar u=|G|^{-1}\sum_g u(g)$ and
+$\lambda(u)=\sum_{\chi\in\mathrm{Irr}(G)}\chi(1)|\langle u,\chi\rangle|$,
+using normalized counting measure as in the Littlewood complexity
+method of \cite{Bellaiche}. If $u\ge0$, $X\ge3$, and
+$\ell\le X$, then under the Artin hypotheses
+\begin{equation}\label{eq:smooth}
+ \sum_{\substack{X<p\le2X\\p\notin S_*\cup\{\ell\}}} u(g_p)
+ \ll \bar u\,X/\log X+
+       \lambda(u)\sqrt X\,\log(2\ell)/\log X.
+\end{equation}
+Here are the uniformity details. For a representation of dimension $b$
+and lower ramification groups $I_i$ at a rational prime $r$, put
+$e=|I_0|$. The local conductor exponent satisfies
+\[
+ a_r(\rho)=\sum_{i\ge0}\frac{|I_i|}{e}\operatorname{codim} V^{I_i}
+ \le \frac{2b}{e}\sum_{i\ge0}(|I_i|-1)
+ \le 2b(1+v_r(e)).
+\]
+The first sum is the conductor formula. Only nontrivial groups contribute.
+The different exponent is $\sum_i(|I_i|-1)$, at most $e-1+e v_r(e)$
+over the maximal unramified subfield. Indeed in the derivative of an
+Eisenstein polynomial at a uniformizer the nonzero terms have distinct
+valuations modulo $e$, and the leading term gives this bound. Since
+$e\mid n$, summing with weights $\log r$ gives
+$\log q(\rho)\ll b(\sum_{r\in S_*\cup\{\ell\}}\log r+\log n)
+\ll b\log(2\ell)$, including
+wild inertia. The same different estimate gives
+$\log |D_{L_\ell}|/n\ll\log(2\ell)$. Every subfield has at most this
+log root discriminant by the tower formula.
+
+Take a fixed smooth nonnegative function $f$ supported in $(1/2,3)$,
+at least one on $[1,2]$. Apply
+\cite[Lemma~7.1 and \S2]{Zywina}
+with this weight at scale $X$. His parameter
+$M(L/k)=2[L:k]|D_k|^{1/[k:\Q]}\prod_{r\text{ ramified below }L/k}r$
+has logarithm $O(\log(2\ell))$ here, also for intermediate towers.
+With the Frobenius convention above (duality exchanges inverse
+conventions), the sum over prime powers with weight
+$(\log p)f(p^a/X)$ at $p^a$ and value $u(g_p^a)$ has main term
+$\bar u X\int f$ and error $O_f(\lambda(u)\sqrt X\log(2\ell))$
+by character expansion. At ramified primes the trace convention is on
+inertia invariants, equivalently averaging over inertia. This respects
+nonnegativity. Alternatively their removal costs
+$O(\lambda(u)(|S_*|+1)\log(3X))$ by counting powers. Higher powers at
+unramified primes are nonnegative after recombination and can be
+dropped for an upper bound. Even in absolute value their cost is
+$O(\lambda(u)\sqrt X)$, by $\|u\|_\infty\le\lambda(u)$ and
+$\sum_{k\ge2}\vartheta((3X)^{1/k})\ll\sqrt X$ with $2^k\le3X$.
+Divide by $\log X$ to get \eqref{eq:smooth}.
+
+We will also use \eqref{eq:smooth} under Dedekind GRH alone with $\lambda(u)$
+replaced by $\sum |c_i|[G:J_i]$ for any expression
+$u=\sum c_i\operatorname{Ind}_{J_i}^G\theta_i$ in linear characters.
+For one term put $k=L_\ell^{J_i}$, $L=L_\ell^{\ker\theta_i}$.
+The extension $L/k$ is cyclic. Apply the same lemma over $k$ to its
+linear character, using abelian holomorphy and GRH for $L$. The error
+has the factor $[k:\Q]=[G:J_i]$. Artin formalism for induced
+representations identifies the full logarithmic derivative sums, including
+inertia. At an unramified $p$ a Frobenius orbit of length $a$ on
+$G/J_i$ contributes only at multiples of $a$, with factor
+$a\log p$, the log norm of the corresponding prime of $k$.
+The pole coefficient is one exactly
+for trivial $\theta_i$, agreeing with the mean by reciprocity. The
+preceding removals work with the same replacement. This argument needs
+no holomorphy assertion for other constituents of a monomial character.
+
+For comparison, apply \eqref{eq:smooth} under the Artin hypotheses
+to the original cycle set $C_\ell$ of Theorem~\ref{thm:B}.
+Cauchy--Schwarz and Parseval give
+$\lambda(1_{C_\ell})\le\sqrt{n}\sqrt{|C_\ell|/n}
+\ll\ell^{(3m-1)/2}$. Thus
+\[
+ P(2X)-P(X)\ll X/(\ell\log X)+\sqrt X\,\ell^{(3m-1)/2}+1.
+\]
+Choosing a prime
+$\ell\asymp(X/(\log X)^2)^{1/(3m+1)}$ gives
+\begin{equation}\label{eq:cycle}
+ P(T)\ll T^{1-1/(3m+1)}(\log T)^{-1+2/(3m+1)} .
+\end{equation}
+Here and below primes at the indicated scales exist by Bertrand's
+postulate for large $X$. The excluded primes cost $O(1)$ per interval.
+A positive power of $X$ times a fixed log power sums dyadically to
+the same order at $T$, absorbing bounded initial ranges.
+
+\subsection{Exact tests under the Artin hypotheses}
+
+We now exploit the two-step conditions of \S\ref{sec:transport}.
+For a class index or unordered pair $s$, let $G_s$ be its stabilizer.
+Pull back a test on its arrow group along the natural homomorphism
+from $G_s$ (retain the indicated arrows and their permutation),
+then induce to $G$. Explicitly,
+\[
+ (\operatorname{Ind}_{G_s}^G u)(g)
+ =\sum_{xG_s:\,gxG_s=xG_s}u(x^{-1}gx).
+\]
+The cosets parameterize the orbit of $s$. Sum over one representative
+per orbit. A witness contributes at least one to the resulting
+nonnegative class function whenever its local test is at least one.
+Indeed transporting the index or pair conjugates the cycle product,
+possibly changing its starting point. These indices and the number
+of orbits are bounded in terms of $m$. The mean of an induced test
+is its mean on the stabilizer. Pullback along any homomorphism cannot
+increase $\lambda$, since each pulled-back character decomposes with
+nonnegative multiplicities and unchanged total dimension. Induction
+costs at most the index by the same reasoning. In particular there is
+no need for the arrow projection to be onto.
+
+Under the Artin hypotheses, on fixed indices use $1_{B^2=1}$ on $H$.
+The torus count of Theorem~\ref{thm:B}
+with $R=2$ gives support $O(\ell^2)$, so $\lambda\ll\ell$ by
+Cauchy--Schwarz on $H$. The mean on $G_s$ is $O(1/\ell)$ by the
+$N$-coset argument. Equation~\eqref{eq:smooth} costs
+$O(X/(\ell\log X)+\ell\sqrt X)$. Taking
+$\ell\asymp X^{1/4}/\sqrt{\log X}$ gives the bound for $P_1$ in \eqref{eq:dedekind}.
+
+On $W=H^2\rtimes S_2$ use zero off swaps and $\delta_1(ab)$ on
+$(a,b)\tau$, where $\tau$ interchanges the factors. For every
+irreducible $\rho$ of $H$, of degree $d_\rho$, extend
+$\rho\boxtimes\rho$ by sending $\tau$ to plus or minus the tensor
+flip. The characters $\chi_\rho^\pm$ agree off swaps and take values
+$\pm\operatorname{tr}\rho(ab)$ on swaps, by expanding the tensor
+trace in a basis. The regular character identity gives the test exactly as
+\[
+ \frac{1}{2|H|}\sum_\rho d_\rho(\chi_\rho^+-\chi_\rho^-),
+ \qquad
+ \lambda\le\frac{\sum_\rho d_\rho^3}{|H|}
+ \le\max_\rho d_\rho\le\ell+1 .
+\]
+The last inequality follows from
+\cite[\S6.3]{Adams}
+(degrees $1,\ell,\ell-1,\ell+1$ for odd $\ell$).
+In each swapping $N$-coset the product hits one with probability
+at most $1/|H^+|$, giving mean $O(\ell^{-3})$. Equation~\eqref{eq:smooth} costs
+$O(X/(\ell^3\log X)+\ell\sqrt X)$.
+Take $\ell\asymp X^{1/8}(\log X)^{-1/4}$ to obtain
+\eqref{eq:artin} after summation. We can use different auxiliary primes
+for the two witness sets since the permutation of the geometric classes
+is independent of $\ell$.
+
+\subsection{Line tests under Dedekind GRH}\label{sec:lines}
+
+Let $\mathcal L=\mathbf P^1(\F_\ell)$, $h=\ell+1$.
+For a fixed line $L$ of $B\in H$ let $r_L(B)$ be the eigenvalue
+on $L$ divided by the scalar on the quotient. It is well defined
+projectively and multiplicative on the line stabilizer. Use
+\[
+ u(B)=\sum_{L:BL=L}1_{r_L(B)=-1}.
+\]
+For odd $\ell$ it counts the two eigenlines of a split nontrivial
+involution and vanishes otherwise. Its mean in either determinant coset
+is $O(1/\ell)$. In the full group this follows also by summing over
+lines, since the line stabilizer has index $h$ and the ratio is onto.
+Let $\nu$ run over all complex characters of $\F_\ell^\times$.
+Fourier expansion of the ratio condition gives
+\[
+ u=\frac1{\ell-1}\sum_\nu
+ \overline{\nu(-1)}\operatorname{Ind}_{H_L}^{H}(\nu\circ r_L).
+\]
+The sum of absolute coefficients times indices is $h$. This
+bound for induced linear characters survives arbitrary pullback. Indeed decompose the
+coset space into orbits of the group acting by pullback. Each orbit contributes
+an induction of the transported linear character on a point stabilizer,
+and the indices sum to the original size. Subsequent induction to
+$G$ is transitive and costs its bounded index.
+
+For each rational prime with a fixed witness, choose one witness and
+its degree $D$ once. By \S\ref{sec:transport} it contributes two whenever $-Dp$ is
+a square modulo $\ell$ and $\ell\nmid 2Dp$. Put
+$Z=X^{1/4}/\sqrt{\log X}$. Uniformly for $X<p\le2X$, a positive
+proportion of the primes in $[Z,2Z]$ qualify. Indeed the quadratic
+field $\Q(\sqrt{-Dp})$ has discriminant $O(X)$. Apply \cite[Lemma~7.1]{Zywina}
+for its nontrivial quadratic character with a fixed smooth nonzero
+nonnegative weight supported inside $(1,2)$. The error is
+$O(\sqrt Z\log(2X))=o(Z)$. The trivial sum has main term
+$Z\int f$, and powers and ramified terms cost
+$O(\sqrt Z+\log(2X)\log(2Z))$ even allowing all prime divisors of
+the discriminant. Half the sum of trivial and quadratic weights
+therefore supplies $\gg Z/\log Z$ split primes, compared with
+$O(Z/\log Z)$ primes in total. Omit the fixed auxiliary exceptions.
+Summing over the chosen witnesses and dividing by the number
+of auxiliary primes, we see that the average test sum is
+$\gg P_1(2X)-P_1(X)$. Averaging \eqref{eq:smooth} for the induced
+tests now bounds the fixed count by
+$O(X/(Z\log X)+Z\sqrt X)$. The averaging is over primes for each
+witness, so it assumes no independence between splitting conditions.
+
+For swaps let $W$ act on $\mathcal L^2$ by
+$(a,b)\tau(L,M)=(aM,bL)$. On the stabilizer $J$ of a base pair
+take the product $r$ of the two arrow ratios, including for swaps.
+For precision, choose bases on each line and quotient, and take for
+each arrow its line multiplier divided by its quotient multiplier in
+those bases. Scalars cancel, basis changes cancel in the product,
+and composition permutes the factors, making $r:J\to\F_\ell^\times$
+a homomorphism. Write $\epsilon$ for permutation sign.
+Use zero on nonswaps and on swaps use
+\[
+ v((a,b)\tau)=\frac1h
+ \#\{(L,M):aM=L,\ bL=M,\ r=1\}
+ =\frac1h\sum_{L:abL=L}1_{r_L(ab)=1}.
+\]
+Indeed $M=bL$ is forced. The values are one for identity product,
+$1/(\ell+1)$ for a nontrivial unipotent product, and zero otherwise.
+Equal eigenvalues give exactly those two cases projectively. Thus this
+is a majorant. There are $(\ell+1)(\ell-1)$ nontrivial unipotents,
+by their unique fixed line and its translation subgroup. The mean in
+a swapping coset is at most $(1+(\ell^2-1)/h)/|H^+|=O(\ell^{-2})$.
+By Fourier expansion and the swap indicator $(1-\epsilon)/2$,
+\[
+ v=\frac{1}{2h(\ell-1)}
+ \sum_\nu\left(\operatorname{Ind}_J^W(\nu\circ r)
+ -\operatorname{Ind}_J^W(\epsilon|_J\cdot(\nu\circ r))\right).
+\]
+The index is $h^2$, so the monomial cost is $h$. Pull back and
+induce as above. Choosing $\ell\asymp X^{1/6}(\log X)^{-1/3}$
+gives a dyadic upper bound
+$\ll X/(\ell^2\log X)+\ell\sqrt X\ll X^{2/3}(\log X)^{-1/3}$
+by \eqref{eq:smooth}. Summing dyadically and using
+$P(T)\le P_1(T)+P_2(T)+O(1)$ proves \eqref{eq:dedekind}.
+
+\subsection{Weighted sums}\label{sec:weighted}
+
+For $\mathcal P=\Sigma$ or the subset admitting a swap, suppose
+$\#(\mathcal P\cap[1,t])\ll t^\alpha(\log t)^{-\beta}$ with $1/2<\alpha<1$
+and $\beta$ fixed. For $U\ge3$, partial summation (or geometric
+summation in dyadic intervals) gives, for fixed real $a,s$,
+\[
+ \sum_{\substack{p>U\\p\in\mathcal P}}\frac{(\log p)^a}{p^s}
+ \ll U^{\alpha-s}(\log U)^{a-\beta}\quad(s>\alpha).
+\]
+For $s<\alpha$ the same right side bounds the sum up to $U$.
+The constants need not be uniform as $s$ approaches $\alpha$.
+At $s=\alpha$ one sums $k^{a-\beta}$ over dyadic indices $k$,
+so the tail converges for $a<\beta-1$ and is then
+$O((\log U)^{1+a-\beta})$. In particular for $\Sigma$ under Dedekind GRH with
+$(\alpha,\beta)=(3/4,1/2)$ the tails for $1/p$ and
+$\log p/(p-1)$ are respectively
+$O(U^{-1/4}/\sqrt{\log U})$ and $O(U^{-1/4}\sqrt{\log U})$.
+The analogous log-weighted swap tails are bounded by constants times
+$U^{-3/8}(\log U)^{3/4}$ under the Artin hypotheses and
+$U^{-1/3}(\log U)^{2/3}$ under Dedekind GRH. Each assertion is an
+upper bound. The cycle estimate \eqref{eq:cycle} alone allows
+$\alpha=1-1/(3m+1),\ \beta=1-2/(3m+1)$.
+
+\subsection{Consequences for ranks four and three}\label{sec:ranks}
+In the setting of \eqref{eq:mass} let $Y<N\le2Y$ be the sampled
+squarefree degrees, $L=\log Y$, and $M=|\Omega|$ the number of
+active good places outside the fixed exceptions before deletions.
+At level $s=n+1$ the short maps have degree at most $2Y$.
+The quantity $R_i$ counts retained maps at levels where the short
+span has rank $i$, with weight $\log q_v=f_v\log p$.
+Both ranks three and four require supersingularity, since ordinary
+geometric Hom has rank at most two. Here $e_v=1$. Theorem~\ref{thm:C}(i)
+and \eqref{eq:count} bound the numbers respectively
+by $O(Y^{3/2}p^{-s/2})$ and $O(Y^2p^{-s})$. Nonempty such levels
+require respectively $p^s\le64Y^3$ and $p^s\le16Y^2$, by bounding
+each minimum by $\sqrt{2Y}$. Sum the geometric series and use
+$\sum_{v\mid p} f_v\le d_F$. Thus under Dedekind GRH
+\[
+ R_4\ll Y^2\sum_{\substack{p\le16Y^2\\p\in\Sigma}}
+ \frac{\log p}{p-1}\ll Y^2 .
+\]
+The majorant from primes $p>U$ is $O(Y^2U^{-1/4}\sqrt{\log U})$.
+Extending the numerical sum to infinity adds $O(Y^{3/2}\sqrt L)$
+after multiplication by $Y^2$. This supplies no asymptotic for $R_4$
+and gives no saving on its small-prime contribution.
+
+For rank three, given the above counting bound for $\mathcal P$,
+restrict to places above that set and write $R_3(\mathcal P)$ for
+their contribution. Split at $U$ and bound the large primes using the
+actual number of places and eventual monotonicity. For $M\ge1$,
+\[
+ R_3(\mathcal P)\ll Y^{3/2}\left(U^{\alpha-1/2}(\log U)^{1-\beta}
+                 +M\log U/\sqrt U\right).
+\]
+Here $(\sqrt p-1)^{-1}\ll p^{-1/2}$. Choose
+$U\asymp\max(3,M^{1/\alpha}(\log(3M))^{\beta/\alpha})$.
+The factor after $Y^{3/2}$ becomes
+$M^{1-1/(2\alpha)}(\log(3M))^{1-\beta/(2\alpha)}$.
+In particular for $\Sigma$ under Dedekind GRH
+\[
+ R_3\ll Y^{3/2}M^{1/3}(\log(3M))^{2/3}
+ \ll Y^{11/6}L^{2/3}\qquad(1\le M\le Y).
+\]
+For $M=0$ both counts vanish. For a subset supported only on swap
+witnesses the exponents on $M,\log(3M)$ become $1/5,4/5$ or
+$1/4,3/4$, under the Artin hypotheses or Dedekind GRH,
+respectively. The full estimate includes fixed witnesses.
+For $1\le M\le\eta Y$ ranks four and three thus cost respectively
+$O(1/L)$ and $O(Y^{-1/6}L^{-1/3})$ relative to the lower bound in
+\eqref{eq:mass}. Rank two still requires the plateau argument and
+\eqref{eq:norm} still imposes the same choice of scale in
+Theorem~\ref{thm:A}.
+
+The file \path{scripts/check_artin.py} checks finite examples of the
+transport, line and character calculations and the exponent balances.
+The conditional proofs do not depend on these checks.
+
 \begin{thebibliography}{99}
+\bibitem{Adams} J. Adams,
+\href{https://math.umd.edu/~jda/characters/characters.pdf}
+{Character tables for rank one groups over finite fields}, \S6.3.
 \bibitem{ALWX} E. Assing, Y. Li, T. Wang and J. Xia,
 Isogenies of CM elliptic curves (2025),
 \href{https://arxiv.org/abs/2503.05685}{arXiv:2503.05685}.
+\bibitem{Bellaiche} J. Bella\"iche,
+Th\'eor\`eme de Chebotarev et complexit\'e de Littlewood,
+\href{https://arxiv.org/abs/1308.1022}{arXiv:1308.1022}.
 \bibitem{BHK} Y. Bilu, P. Habegger and L. K\"uhne,
 No singular modulus is a unit,
 \emph{Int. Math. Res. Not. IMRN} (2020), no.~24, 10005--10041.
@@ -1013,6 +1453,10 @@ des faisceaux coh\'erents, premi\`ere partie,
 \bibitem{Groth} A. Grothendieck,
 \emph{Groupes de Barsotti--Tate et cristaux de Dieudonn\'e},
 Presses de l'Universit\'e de Montr\'eal, 1974.
+\bibitem{Hui} C.-Y. Hui,
+On distribution of supersingular primes of abelian varieties and K3 surfaces,
+preprint (2025),
+\href{https://arxiv.org/abs/2504.08088}{arXiv:2504.08088}.
 \bibitem{Katz} N. M. Katz, Serre--Tate local moduli,
 in \emph{Surfaces alg\'ebriques}, Lecture Notes in Math.
 \textbf{868}, Springer, 1981, 138--202.
@@ -1035,5 +1479,11 @@ Chebotarev density theorem}, \emph{Algebra Number Theory}
 \textbf{13} (2019), 1039--1068.
 \bibitem{Voight} J. Voight, \emph{Quaternion Algebras},
 Graduate Texts in Math. \textbf{288}, Springer, 2021.
+\bibitem{Wang} T. Wang,
+Distribution of supersingular primes for abelian surfaces,
+\href{https://arxiv.org/abs/2402.12218}{arXiv:2402.12218}.
+\bibitem{Zywina} D. Zywina,
+Bounds for the Lang--Trotter conjectures,
+\href{https://arxiv.org/abs/1508.07682}{arXiv:1508.07682}.
 \end{thebibliography}
 \end{document}

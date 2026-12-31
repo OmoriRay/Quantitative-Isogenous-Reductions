@@ -1,12 +1,14 @@
 # Quantitative Lower Bounds for Isogenous Reductions of Elliptic Curves over Number Fields
 
-Paper 22 by omoriray. Preprint v2.0.0, 2026-12-29. [MIT license](LICENSE).
+Paper 22 by omoriray. Preprint v2.1.0, 2026-12-31. [MIT license](LICENSE).
 
 [Main edition](paper/main.pdf) | [Submission edition](paper/tlms-submission.pdf)
 
-Each edition has 14 pages.
+Each edition has 20 pages.
 
-> **Research preview.** [Conditional research note](research/artin-sparsity.md) and [finite checks](scripts/check_artin.py). Independent review of the final text is pending. The released paper and DOI are unchanged.
+> **Review status.** Independent review of the integrated version is pending.
+> The [research note](research/artin-sparsity.md) records the argument
+> behind Section 8 and additional discussion of Theorem A.
 
 ## Results
 
@@ -37,6 +39,15 @@ O((T / log T) (log log T / log T)^(1/(3m))).
 Their reciprocal sum converges. This allows a positive proportion
 of squarefree degrees avoiding every such prime.
 
+**Conditional supplement to B (Section 8).** Under GRH for Dedekind
+zeta functions, the same rational prime count in all residue degrees is
+`O(T^(3/4) / sqrt(log T))`. A witness can fix the geometric isogeny
+class or swap it with another. The swap count is
+`O(T^(2/3) / (log T)^(1/3))` under Dedekind GRH and
+`O(T^(5/8) / (log T)^(1/4))` under the Artin hypotheses of Section 8.
+The weighted tails sharpen the rank-three and rank-four estimates.
+Theorem A and its proof remain unconditional.
+
 **Theorem C.** Differentials of homomorphisms and their duals give a
 divisibility bound for Gram determinants, including at ramified places.
 At unramified places of residue characteristic at least five, two
@@ -56,19 +67,25 @@ From the repository root, run Python 3.11 or later with the standard library.
 
 ```sh
 python -B scripts/verify_certificates.py -v
+python -B -X utf8 scripts/check_artin.py
 ```
 
-Expected summary
+Expected summaries
 
 ```text
 PASS 21801 checks including 20 rejected mutations
+PASS 3984 elements, 127872 pairs
+PASS transport models, S3 induction, S4 characters, prime powers, exponents
+PASS 14 mutations rejected by the intended checks
 ```
 
 The nine test groups cover Gram divisibility, CM roots, Hensel lifts,
 weighted depths, projective cycle counts, divisor moments, crystalline
 indices, prime slices and ordinary Hecke factors. Each mutation must
 fail a check passed by the original data. These finite computations
-supplement the proofs of the asymptotic estimates.
+supplement the proofs of the asymptotic estimates. The separate
+[Section 8 checks](scripts/check_artin.py) test finite models of the
+transport, character and line calculations and the exponent balances.
 
 ## Build
 
@@ -82,8 +99,9 @@ tectonic --only-cached --keep-logs paper/tlms-submission.tex
 ```
 
 The TeX sources are byte-identical. Each PDF is written beside its source.
-For reproducible build timestamps, set `SOURCE_DATE_EPOCH=1798502400`
+For reproducible build timestamps, set `SOURCE_DATE_EPOCH=1798675200`
 (the preprint date at midnight UTC) before running Tectonic.
 
 Run `node .github/check.mjs` to check metadata, source equality,
-references, the certificate summary and both cached builds.
+references, both test suites and both cached builds. The read-only
+GitHub Actions workflow allows Tectonic to populate a fresh cache in CI.

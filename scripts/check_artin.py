@@ -30,14 +30,26 @@ def multiply(g, h):
 IDENTITY = (1, 0, 0, 1)
 
 
-def action(g, line, q):
+def action(g, line, q, mutation=""):
     # Return target line and the ratio of line and quotient multipliers.
     # Use determinant-one adapted bases at both endpoints.
     a, b, c, d = g
     x, y = line
     image = (a * x + b * y, c * x + d * y)
     scale = next(t for t in image if t % q)
-    return normalize(image, q), scale**2 * pow(det(g), -1, q) % q
+    ratio = scale**2 * pow(det(g), -1, q) % q
+    if mutation == "inverse ratio":
+        ratio = pow(ratio, -1, q)
+    return normalize(image, q), ratio
+
+
+def check_basis(mutation=""):
+    # Columns of P are an adapted basis of determinant one. In this
+    # basis g acts by 2 on the line and by 1 on the quotient.
+    basis = (1, 1, 1, 2)
+    inverse = (2, -1, -1, 1)
+    g = multiply(multiply(basis, (2, 3, 0, 1)), inverse)
+    check(action(g, (1, 1), 5, mutation) == ((1, 1), 2), "adapted basis ratio")
 
 
 def s4_row(arrow, sign):
@@ -140,6 +152,10 @@ def check_transport(mutation=""):
                 embeddings = tuple(range(f))
                 labels = [i % k for i in embeddings]
                 classes = [i % r for i in labels]
+                if mutation == "collapsed classes":
+                    classes = [0] * f
+                check(len(set(labels)) == k, "invariant cardinality")
+                check(len(set(classes)) == r, "class cardinality")
                 check(labels[2 % f] == labels[0], "invariant orbit")
                 if mutation == "fix field":
                     check(2 % f == 0, "field orbit")
@@ -149,11 +165,16 @@ def check_transport(mutation=""):
             continue
         n = p * degree
         check(isqrt(n)**2 != n, "nonsquare degree")
+        scalar_traces = []
         for trace in range(-isqrt(4 * n), isqrt(4 * n) + 1):
+            if mutation == "vacuous trace" and trace == 0:
+                continue
             companion = (0, -n, 1, trace)
             a, b, c, d = multiply(companion, companion)
             if a == d and b == c == 0:
                 check(trace == 0 and a == -n, "scalar square")
+                scalar_traces.append(trace)
+        check(scalar_traces == [0], "scalar-square coverage")
 
 
 def check_induction(mutation=""):
@@ -219,6 +240,7 @@ def check_exponents(mutation=""):
 
 
 def main():
+    check_basis()
     check_transport()
     check_induction()
     check_powers()
@@ -227,6 +249,9 @@ def main():
     print(f"PASS {sum(n for n, _ in totals)} elements, {sum(n for _, n in totals)} pairs")
     print("PASS transport models, S3 induction, S4 characters, prime powers, exponents")
     mutations = [
+        (check_basis, "inverse ratio", "adapted basis ratio"),
+        (check_transport, "collapsed classes", "class cardinality"),
+        (check_transport, "vacuous trace", "scalar-square coverage"),
         (check_transport, "fix field", "field orbit"),
         (check_transport, "allow square degree", "nonsquare degree"),
         (check_induction, "divide by group", "pair induction"),

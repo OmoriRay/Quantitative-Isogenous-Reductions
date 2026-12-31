@@ -2,15 +2,15 @@
   "title": "Quantitative Lower Bounds for Isogenous Reductions of Elliptic Curves over Number Fields",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
-  "publication_date": "2026-12-29",
+  "version": "2.1.0",
+  "publication_date": "2026-12-31",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
   "license": "MIT",
-  "description": "For two elliptic curves over any number field, we give an unconditional lower bound of order log x / log log x for common good places of norm at most x with geometrically isogenous reductions. The proof combines supersingular sparsity, squarefree Hecke degrees and simultaneous CM approximation.",
+  "description": "For two elliptic curves over any number field, we give an unconditional lower bound of order log x / log log x for common good places of norm at most x with geometrically isogenous reductions. The proof combines supersingular sparsity, squarefree Hecke degrees and simultaneous CM approximation. A separate supplement under Dedekind GRH bounds the number of rational primes up to T supporting supersingular reduction of a non-CM elliptic curve in any residue degree by O(T^(3/4) / sqrt(log T)).",
   "keywords": [
     "elliptic curves",
     "isogenous reductions",

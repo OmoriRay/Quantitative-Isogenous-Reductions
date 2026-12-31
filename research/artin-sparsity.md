@@ -382,7 +382,7 @@ Dyadic summation and addition of the fixed bound finish the proof.
 
 Write $P(t)\ll t^\alpha(\log t)^{-\beta}$ with $1/2<\alpha<1$
 and $\beta$ fixed. For $U\ge3$, partial summation (or geometric
-summation in dyadic intervals) gives, for fixed real $a$,
+summation in dyadic intervals) gives, for fixed real $a,s$,
 
 $$
  \sum_{\substack{p>U\\p\in\Sigma}}\frac{(\log p)^a}{p^s}
@@ -390,6 +390,7 @@ $$
 $$
 
 For $s<\alpha$ the same right side bounds the sum up to $U$.
+The implied constants need not be uniform as $s$ approaches $\alpha$.
 At $s=\alpha$ one sums $k^{a-\beta}$ over dyadic indices $k$,
 so the tail converges for $a<\beta-1$ and is then
 $O((\log U)^{1+a-\beta})$. In particular with
@@ -613,6 +614,9 @@ checks each determinant coset separately and tests the flip formula
 using the character table of $H\simeq S_4$ at $\ell=3$. It also
 checks abstract residue orbits, nonsquare degrees, pair induction,
 prime-power traces of signed permutations and exact exponent balances.
-Eleven deliberately altered formulas or assumptions must each fail
+An independent adapted basis at $\ell=5$ gives ratio two, distinguishing
+it from its inverse. The script checks exact orbit sizes and requires a
+scalar square at trace zero for every admissible sampled pair $(p,D)$.
+Fourteen deliberately altered formulas or assumptions must each fail
 their designated check. These are finite consistency tests. They do
 not verify the geometric or analytic theorems or their hypotheses.

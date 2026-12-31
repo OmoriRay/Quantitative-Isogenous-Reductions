@@ -8,9 +8,9 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const title = 'Quantitative Lower Bounds for Isogenous Reductions of Elliptic Curves over Number Fields';
 const author = 'omoriray';
-const pages = 14;
-const version = '2.0.0';
-const date = '2026-12-29';
+const pages = 20;
+const version = '2.1.0';
+const date = '2026-12-31';
 const editions = ['main', 'tlms-submission'];
 const diagnostics = /(?:warning|error)(?:\s*\([^)]*\))?:|(?:LaTeX|Class \S+|Package \S+) Warning|Overfull|Underfull|Missing character|undefined (?:citations?|references?)|duplicate destination|^!/im;
 
@@ -22,7 +22,7 @@ function inspect(dir = '') {
         inspect(path + '/');
       }
     } else if (!/^scripts\/scratch_[^/]*\.py$/.test(path) &&
-               /(?:\.(?:md|tex|py|mjs|json|cff|conf)|^LICENSE|^\.gitignore)$/i.test(entry.name)) {
+               /(?:\.(?:md|tex|py|mjs|json|cff|conf|ya?ml)|^LICENSE|^\.gitignore)$/i.test(entry.name)) {
       const offset = readFileSync(path).findIndex(b => b === 0 || b > 127);
       assert.equal(offset, -1, 'Invalid ASCII in ' + path + ' at byte ' + offset);
     }
@@ -40,9 +40,10 @@ assert.deepEqual(values(/\bpdfauthor\s*=\s*(\{[^}]*\}|[^,}]+)/g), ['{' + author 
 assert.deepEqual(values(/\\newcommand\s*\{\\papertitle\}\s*\{([^}]*)\}/g), [title]);
 assert.deepEqual(values(/\\title\s*(?:\[[^\]]*\]\s*)?\{([^}]*)\}/g), ['\\papertitle']);
 assert.deepEqual(values(/\bpdftitle\s*=\s*\{([^}]*)\}/g), ['\\papertitle']);
-assert.deepEqual(values(/\\date\s*\{([^}]*)\}/g), ['December 29, 2026 (v' + version + ')']);
+assert.deepEqual(values(/\\date\s*\{([^}]*)\}/g), ['December 31, 2026 (v' + version + ')']);
 assert.deepEqual(values(/\bhypertexnames\s*=\s*(\w+)/g), ['false']);
 assert.ok(main.includes('scripts/verify_certificates.py'));
+assert.ok(main.includes('scripts/check_artin.py'));
 
 const labels = values(/\\label\s*\{([^}]+)\}/g);
 const bib = values(/\\bibitem\s*(?:\[[^\]]*\]\s*)?\{([^}]+)\}/g);
@@ -50,7 +51,8 @@ for (const list of [labels, bib]) assert.equal(list.length, new Set(list).size);
 for (const key of values(/\\(?:eqref|ref)\*?\s*\{([^}]+)\}/g)) assert.ok(labels.includes(key), key);
 const cited = values(/\\cite\s*(?:\[[^\]]*\]\s*)?\{([^}]+)\}/g).flatMap(s => s.split(/\s*,\s*/));
 assert.deepEqual(new Set(cited), new Set(bib));
-for (const key of ['Charles','DFW','COU','GZ','Messing','ALWX','BG','Serre72','Serre81','Lombardo','TZ','BP','Deuring','BHK','Voight']) {
+for (const key of ['Charles','DFW','COU','GZ','Messing','ALWX','BG','Serre72','Serre81','Lombardo','TZ','BP','Deuring','BHK','Voight',
+                   'Elk91','Adams','Bellaiche','Hui','Wang','Zywina']) {
   assert.ok(bib.includes(key), key);
 }
 assert.match(main, /\\renewcommand\s*\{\\thetheorem\}\s*\{\\Alph\{theorem\}\}/);
@@ -95,16 +97,27 @@ function run(command, args, file) {
   assert.doesNotMatch(output, diagnostics);
   return output;
 }
-const checks = run('python', ['-B', 'scripts/verify_certificates.py', '-v'], 'paper/certificates.log');
+const python = process.platform === 'win32' ? 'python' : 'python3';
+const checks = run(python, ['-B', 'scripts/verify_certificates.py', '-v'], 'paper/certificates.log');
 assert.doesNotMatch(checks, /\b(?:warnings?|errors?)\b/i);
 const summary = checks.match(/^PASS \d+ checks including \d+ rejected mutations$/m);
 assert.ok(summary && readme.includes(summary[0]), checks);
 console.log(summary[0]);
+const artin = run(python, ['-B', '-X', 'utf8', 'scripts/check_artin.py'], 'paper/artin.log');
+const expected = [
+  'PASS 3984 elements, 127872 pairs',
+  'PASS transport models, S3 induction, S4 characters, prime powers, exponents',
+  'PASS 14 mutations rejected by the intended checks',
+];
+assert.deepEqual(artin.trimEnd().split('\n'), expected);
+for (const line of expected) assert.ok(readme.includes(line), line);
+console.log(artin.trimEnd());
 process.env.SOURCE_DATE_EPOCH ??= String(Date.parse(date) / 1000);
 if (process.platform === 'win32') process.env.FONTCONFIG_FILE = resolve('paper/fonts.conf');
+const cacheArgs = process.env.GITHUB_ACTIONS === 'true' ? [] : ['--only-cached'];
 for (const edition of editions) {
   const base = 'paper/' + edition;
-  run('tectonic', ['--only-cached', '--keep-logs', base + '.tex'], base + '.build.log');
+  run('tectonic', [...cacheArgs, '--keep-logs', base + '.tex'], base + '.build.log');
   const log = read(base + '.log');
   assert.doesNotMatch(log, diagnostics);
   assert.ok(log.includes('Output written on ' + edition + '.xdv (' + pages + ' pages,'), base);
